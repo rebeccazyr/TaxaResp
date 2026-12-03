@@ -4,13 +4,12 @@
 
 [English README](README.md) · [论文 PDF](paper/taxaresp.pdf) · [数据说明](docs/DATA.md) · [模型说明](docs/MODELS.md) · [结果索引](docs/RESULTS.md)
 
-TaxaResp 不只预测一个扁平的专家名单。它根据任务文本、概念分类体系和时间过滤后的专家历史，依次完成：
+TaxaResp 不只预测一个扁平的专家名单。代码按照四个大部分组织：
 
-1. 把任务直接概念扩展为一棵任务树；
-2. 为每个树节点生成任务特定的责任角色；
-3. 只用团队成员名单学习“角色—专家”匹配；
-4. 预测任务树中的责任边界；
-5. 把每个连通责任区域分配给不同专家。
+1. Data Preparation：准备时间无泄漏的数据；
+2. Task Tree and Role Construction：构建任务树与任务特定角色；
+3. Weakly Supervised Role Alignment：用团队名单学习角色—专家匹配；
+4. Responsibility Partitioning and Assignment：预测责任边界并分配负责人。
 
 预测出的连通区域数量就是模型预测的团队规模，测试时不使用真实团队人数或真实成员名单。
 
@@ -23,36 +22,6 @@ TaxaResp 不只预测一个扁平的专家名单。它根据任务文本、概�
 **仓库内可以直接完成发布物核查。** 六个正式任务切分、现有 checkpoint、论文预测结果、基线、消融实验、论文表格、源代码和测试都已包含，可以直接检查文件、指标和实现。
 
 **从原始数据重新训练需要外部大文件。** AMiner DBLP V12、PatentsView 原始表、LLM 生成的角色描述、大型文本嵌入矩阵、引用图和历史特征矩阵没有放入普通 Git 仓库。下载来源、文件格式和预期位置见 [docs/DATA.md](docs/DATA.md)。下面按照论文顺序说明这些外部文件在代码的哪一步进入。
-
-## 论文步骤与代码入口
-
-| 论文步骤 | 作用 | 主要代码 | 主要产物 |
-| --- | --- | --- | --- |
-| 数据集构建 | 生成无时间泄漏的 2018 训练/验证与 2019 测试任务 | `scripts/build_temporal_validation_test_sets.py`、`scripts/build_uspto_role_temporal_splits.py` | 任务 JSONL |
-| 第 4.2 节：任务树 | 沿 FoS/CPC 分类体系补齐祖先节点并传播权重 | `scripts/generate_stage1_task_node_role_descriptions.py`、`src/stage1_smoke_training.py` | 每个任务的局部树 |
-| 第 4.2 节：角色生成 | 为任务树的每个节点生成任务特定的角色描述 | `scripts/generate_stage1_task_node_role_descriptions.py` | `stage1_task_node_role_descriptions.jsonl` |
-| 公式 2 | 用任务发生前的历史记录构建节点条件专家画像 | `Stage1SmokeDataset`、`Stage1LossComputer.author_node_vector` | 专家向量 `z[e,u]` |
-| 公式 3-7 | 用 MIL 正样本和引用感知 PU 负样本训练对齐层 | `Stage1ProjectionModel`、`Stage1LossComputer.compute_batch_loss` | Stage-1 checkpoint |
-| 第 4.3 节：候选检索 | 为每个节点检索 Top-M 有效专家并取并集 | `scripts/select_stage1_projector_on_validation.py` | 节点排序与候选池 |
-| 公式 8 | 联合优化树切分和真实成员的一一分配 | `scripts/bruteforce_teacher_labels_train.py` 或 `scripts/generate_dp_teacher_labels_train.py` | 边界伪标签 |
-| 公式 9-12 | 通过双向树传播学习边界概率 | `src/stage2_cut_training.py` 中的 `HybridTreeCleanCutModel` | Stage-2 checkpoint |
-| 公式 13 | 按阈值切边并求连通分量 | `scripts/evaluate_stage2_cut_classifier_official.py` | 可变数量的责任区域 |
-| 公式 14 | 用匈牙利算法把不同区域分给不同专家 | 正式推理脚本中的 `assign_region_owners` | 结构化团队与专家排序 |
-| 第 5.2 节 | 计算 Exact、Embed-Soft、CiteGraph-Soft 和结构指标 | `scripts/evaluate_*.py` | 单任务与汇总指标 |
-
-## 目录结构
-
-| 路径 | 内容 |
-| --- | --- |
-| `src/` | Stage-1、Stage-2、分配、soft matching 和 USPTO 公共模块 |
-| `scripts/` | 数据准备、角色生成、训练、模型选择、推理和评测入口 |
-| `tests/` | 核心回归测试 |
-| `data/` | DBLP 与 USPTO 正式任务切分及发布清单 |
-| `models/` | 当前存在的验证集选择 checkpoint 与选择记录 |
-| `results/` | 主结果、基线、soft matching、结构指标和消融结果 |
-| `supplementary/` | 敏感性实验、审计、人工评测和补充控制实验 |
-| `paper/` | 论文 PDF、LaTeX 章节、表格和图片 |
-| `docs/` | 数据、模型、结果和复现补充说明 |
 
 ## 环境与仓库校验
 
@@ -76,7 +45,9 @@ python -m pytest -q supplementary/tests
 
 当前版本包含 89 个核心测试和 3 个补充测试。
 
-## 数据切分与时间约束
+## 1 Data Preparation
+
+### 1.1 正式数据切分与时间约束
 
 | 数据集 | 训练集 | 验证集 | 正式测试集 | 专家池 |
 | --- | ---: | ---: | ---: | --- |
@@ -86,6 +57,8 @@ python -m pytest -q supplementary/tests
 六个 JSONL 文件位于 `data/dblp/` 和 `data/uspto/`。每条记录包含任务文本、年份、真实团队、直接概念和过滤信息。DBLP 的直接概念保存在 `fos`；USPTO 使用 `cpc_groups`，同时为了复用训练代码也映射到 `fos`。
 
 每个任务至少有 3 名成员和 2 个直接任务节点，每名成员在任务年份之前至少有 5 条历史记录。2018 年任务只能使用 2018 年以前的记录与引用；2019 年测试任务只能使用 2019 年以前的信息。
+
+### 1.2 从原始文件重新生成
 
 从原始 DBLP 文件生成时间任务：
 
@@ -132,7 +105,9 @@ python scripts/validate_uspto_role_temporal_splits.py \
   --dataset-dir outputs/uspto_role_temporal_splits_with_abstracts
 ```
 
-## 第一步：构建任务树
+## 2 Task Tree and Role Construction
+
+### 2.1 构建任务树
 
 程序先读取任务的直接 FoS 或 CPC 节点，再沿父节点向上补齐连接祖先。重复路径会合并，最上层保留节点会连接到虚拟根节点 `__root__`。
 
@@ -161,7 +136,7 @@ python scripts/generate_stage1_task_node_role_descriptions.py \
 
 这个 dry run 会写出 `stage1_task_node_role_prompts.jsonl` 和 `run_config.json`。
 
-## 第二步：生成并编码任务特定角色
+### 2.2 生成并编码任务特定角色
 
 论文使用的 `grounded_ancestor_owned` 提示词要求：
 
@@ -208,7 +183,7 @@ python scripts/embed_jsonl_texts_openai_parallel.py \
 
 论文还测试了 GPT-OSS-20B 和 multilingual-e5-large-instruct。只要角色向量与历史记录向量使用相同编码器和维度，后续代码无需修改。
 
-## 第三步：构建节点条件专家画像
+### 2.3 构建节点条件专家画像
 
 历史论文或专利只编码一次。训练器在运行时实现公式 2：
 
@@ -232,7 +207,9 @@ DBLP 使用 `scripts/export_history_paper_fos_weights.py` 输出分类权重；U
 
 核心实现在 `src/stage1_smoke_training.py` 的 `Stage1SmokeDataset`、`load_author_node_history_weights_from_paper_fos`、`author_node_vector` 和 `alpha_weighted_expert_embeddings`。
 
-## 第四步：构建引用感知的 PU 权重
+## 3 Weakly Supervised Role Alignment
+
+### 3.1 构建引用感知的 PU 权重
 
 真实团队成员是正样本，但没有出现在团队中的专家不一定无关。论文通过引用接近度降低潜在假负样本的损失权重。
 
@@ -269,7 +246,7 @@ python scripts/build_stage1_negative_schedule.py \
   --prox-bias 1
 ```
 
-## 第五步：训练弱监督角色对齐
+### 3.2 训练角色对齐模型
 
 Stage-1 只看到团队成员集合，不使用节点负责人标注。
 
@@ -282,7 +259,7 @@ Stage-1 只看到团队成员集合，不使用节点负责人标注。
 - `compute_batch_loss` 实现公式 7；
 - `identity_regularization_loss` 限制投影不要破坏预训练嵌入空间。
 
-`Stage1ProjectionModel` 在代码中包含角色侧与专家侧投影，但论文主配置把专家侧固定为单位映射，只训练 1,536 维角色侧线性层。
+`Stage1ProjectionModel` 在代码中包含角色侧与专家侧投影，但论文主配置把专家侧固定为单位映射，只训练 1,536 维角色侧线性层。标准脚本用 `configured + positive_pool_mode=mil + negative_reliability_mode=citation_pu` 表达与 `objective_mode=full` 相同的目标。
 
 ```text
 projection_dim=1536
@@ -292,8 +269,6 @@ identity_reg=0.01
 tau=0.07
 tau_m=0.1
 objective_mode=full
-# 标准脚本中的等价写法：configured + positive_pool_mode=mil
-# + negative_reliability_mode=citation_pu
 negative_mode=v7
 negative_pool_mode=global
 global_negative_sample_size=128
@@ -316,7 +291,7 @@ STAGE1_PYTHON=python3 STAGE1_DEVICE=auto \
 
 输出包括 `config.json`、`train_log.tsv`、`summary.json` 和 `checkpoints/` 下每个 epoch 的模型。
 
-## 第六步：选择 Stage-1 并生成候选池
+### 3.3 选择 Stage-1 并生成候选池
 
 `scripts/select_stage1_projector_on_validation.py` 在独立的 2018 验证集上评估每个 epoch，并对 `M={1,3,5,10,20,50}` 计算节点 Top-M 检索。
 
@@ -329,7 +304,9 @@ STAGE1_PYTHON=python3 STAGE1_DEVICE=auto \
 
 对应 `selection.json` 和 `validation_epoch_metrics.tsv` 与模型放在同一目录。正式推理时，各节点 Top-20 列表的并集成为 Stage-2 候选池。
 
-## 第七步：用 assignment-aware teacher 生成边界伪标签
+## 4 Responsibility Partitioning and Assignment
+
+### 4.1 用 assignment-aware teacher 生成边界伪标签
 
 训练集只提供真实成员，不提供责任边界。对于有 `K` 名成员的任务，teacher 会：
 
@@ -354,7 +331,7 @@ TEACHER_PYTHON=python3 TEACHER_DEVICE=cpu \
 
 论文主配置使用 `region_score_mode=mean_all`。输出包括 `edge_labels.tsv`、`region_assignments.tsv`、`cut_summary.tsv`、`per_paper.jsonl` 和 `run_config.json`。
 
-## 第八步：训练层次边界 student
+### 4.2 训练层次边界 student
 
 Stage-2 对每条父子边预测它是不是责任边界。节点输入包含冻结角色向量、`log(1 + node_weight)`，以及 root/direct/connector 三类 one-hot。
 
@@ -384,13 +361,13 @@ python scripts/train_stage2_cut_classifier.py \
 
 内部开发集上以 0.5 计算 edge F1，最优模型保存为 `best_model.pt`。DBLP 仓库模型选择 epoch 7；论文记录 USPTO epoch 10，但原工作区没有对应 checkpoint。
 
-## 第九步：在验证集选择全局 cut threshold
+### 4.3 在验证集选择全局 cut threshold
 
 Stage-2 checkpoint 固定后，`scripts/tune_stage2_v7_cut_threshold.py` 在独立 2018 验证集上扫描 0.05 到 0.95，步长 0.01。
 
 每个阈值都会切边、求连通分量、合并节点 Top-20 候选、执行一一分配，并计算 task-macro variable-size F1。论文记录两个数据集都选择 `xi=0.70`，结果写入 `best_threshold.json` 和对应 TSV。
 
-## 第十步：运行正式结构化推理
+### 4.4 运行正式结构化推理
 
 `scripts/evaluate_stage2_cut_classifier_official.py` 实现公式 13 和 14。对每个 2019 任务，程序：
 
@@ -418,7 +395,7 @@ Stage-2 checkpoint 固定后，`scripts/tune_stage2_v7_cut_threshold.py` 在独�
 
 论文主方法使用“固定阈值独立切边，再做匈牙利分配”。`src/stage2_assignment_aware.py` 中的 `--assignment-aware` 是额外实验，不是论文主 decoder。
 
-## 第十一步：评测
+## Evaluation
 
 ### Exact 与团队规模
 
@@ -444,7 +421,7 @@ Stage-2 checkpoint 固定后，`scripts/tune_stage2_v7_cut_threshold.py` 在独�
 
 论文表格与保存结果的对应位置见 [docs/RESULTS.md](docs/RESULTS.md)。
 
-## 消融实验与 backbone
+### 消融实验与 backbone
 
 | 论文变体 | 代码开关或入口 | 保存结果 |
 | --- | --- | --- |
@@ -457,7 +434,7 @@ Stage-2 checkpoint 固定后，`scripts/tune_stage2_v7_cut_threshold.py` 在独�
 | GPT-5-mini / GPT-OSS-20B | 角色生成的 `--model` | `results/ablations/backbone_sensitivity/` |
 | TE3S / multilingual E5 | 嵌入模型和矩阵路径 | `results/ablations/backbone_sensitivity/` |
 
-## 当前 checkpoint 与复现注意事项
+### 当前 checkpoint 与复现注意事项
 
 | 数据集 | Stage-1 | Stage-2 | 正式预测 |
 | --- | --- | --- | --- |

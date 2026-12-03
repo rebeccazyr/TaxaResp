@@ -4,13 +4,12 @@ Code, data, and reproduction guide for *Who Does What? Structured Team Formation
 
 [中文说明](README_zh.md) · [Paper PDF](paper/taxaresp.pdf) · [Data](docs/DATA.md) · [Models](docs/MODELS.md) · [Results](docs/RESULTS.md)
 
-TaxaResp predicts more than a flat expert roster. Given a task, a concept taxonomy, and time-filtered expert histories, it:
+TaxaResp predicts more than a flat expert roster. The implementation follows four main parts:
 
-1. expands the task concepts into a rooted task tree;
-2. turns every tree node into a task-specific responsibility role;
-3. learns role-expert compatibility from team membership alone;
-4. predicts responsibility boundaries in the tree;
-5. assigns every connected responsibility region to a distinct expert.
+1. data preparation with temporal safeguards;
+2. task-tree and role construction;
+3. weakly supervised role alignment;
+4. responsibility partitioning and expert assignment.
 
 The predicted number of regions is the predicted team size. No test-time roster or team-size oracle is used.
 
@@ -23,36 +22,6 @@ The repository supports two levels of use.
 **Artifact inspection is self-contained.** The repository includes the six 3,000/500/500 task splits, available checkpoints, saved predictions, paper tables, ablations, and all source code and tests. You can validate the release and inspect every reported output without downloading the multi-gigabyte raw corpora.
 
 **End-to-end retraining requires external artifacts.** Raw AMiner DBLP V12 and PatentsView tables, generated role descriptions, text embeddings, citation graphs, and several large history matrices are not stored in Git. Their provenance and expected formats are documented in [docs/DATA.md](docs/DATA.md). The commands below show exactly where each artifact enters the method.
-
-## Paper-to-code map
-
-| Paper step | Purpose | Main implementation | Primary output |
-| --- | --- | --- | --- |
-| Dataset construction | Create leakage-free 2018 train/validation and 2019 test tasks | `scripts/build_temporal_validation_test_sets.py`, `scripts/build_uspto_role_temporal_splits.py` | task JSONL files |
-| Section 4.2, task tree | Expand direct FoS/CPC nodes through the taxonomy and propagate weights | `scripts/generate_stage1_task_node_role_descriptions.py`, `src/stage1_smoke_training.py` | rooted task-local trees |
-| Section 4.2, role generation | Generate one grounded role description per task-tree node | `scripts/generate_stage1_task_node_role_descriptions.py` | `stage1_task_node_role_descriptions.jsonl` |
-| Equation 2 | Build a node-conditioned profile from an expert's pre-task records | `Stage1SmokeDataset` and `Stage1LossComputer.author_node_vector` | expert vector `z[e,u]` |
-| Equations 3-7 | Train MIL positives with citation-aware PU negatives | `Stage1ProjectionModel` and `Stage1LossComputer.compute_batch_loss` | Stage-1 projection checkpoint |
-| Section 4.3 retrieval | Retrieve Top-M valid experts for every node | `scripts/select_stage1_projector_on_validation.py` | node rankings and candidate union |
-| Equation 8 | Find the best roster-aware tree partition and owner bijection | `scripts/bruteforce_teacher_labels_train.py` or `scripts/generate_dp_teacher_labels_train.py` | edge-cut pseudo-labels |
-| Equations 9-12 | Learn boundary probabilities with bidirectional tree sweeps | `HybridTreeCleanCutModel` in `src/stage2_cut_training.py` | Stage-2 boundary checkpoint |
-| Equation 13 | Threshold edges and take connected components | `scripts/evaluate_stage2_cut_classifier_official.py` | variable-size responsibility regions |
-| Equation 14 | Assign regions injectively with Hungarian matching | `assign_region_owners` in the official evaluator | structured team and ranked roster |
-| Section 5.2 | Exact, Embed-Soft, CiteGraph-Soft, and structured evaluation | `scripts/evaluate_*.py` | per-task and aggregate metrics |
-
-## Repository layout
-
-| Path | Contents |
-| --- | --- |
-| `src/` | Reusable Stage-1, Stage-2, assignment, soft-matching, and USPTO modules |
-| `scripts/` | Data preparation, role generation, training, selection, inference, and evaluation entry points |
-| `tests/` | Core regression tests |
-| `data/` | Canonical DBLP and USPTO task splits and release manifests |
-| `models/` | Available validation-selected checkpoints and selection records |
-| `results/` | Main predictions, baseline outputs, soft metrics, structured metrics, and ablations |
-| `supplementary/` | Sensitivity, auditing, human-evaluation, and additional control scripts |
-| `paper/` | Paper PDF, LaTeX chapters, tables, and figures |
-| `docs/` | Data, model, result, supplementary, and reproduction notes |
 
 ## Environment and release validation
 
@@ -76,9 +45,9 @@ python -m pytest -q supplementary/tests
 
 The current release contains 89 passing core tests and 3 passing supplementary tests.
 
-## Data protocol
+## 1 Data Preparation
 
-### Packaged benchmark
+### 1.1 Packaged benchmark
 
 | Dataset | Training | Validation | Formal test | Expert pool |
 | --- | ---: | ---: | ---: | --- |
@@ -89,7 +58,7 @@ The six files are under `data/dblp/` and `data/uspto/`. Each JSONL record contai
 
 Each retained task has at least three members and at least two direct task nodes. Every member has at least five records before the task year. A 2018 task uses only records and citations from years earlier than 2018; a 2019 task uses only records and citations from years earlier than 2019.
 
-### Rebuilding the temporal splits
+### 1.2 Rebuilding the temporal splits
 
 DBLP starts from AMiner DBLP V12:
 
@@ -136,7 +105,9 @@ python scripts/validate_uspto_role_temporal_splits.py \
   --dataset-dir outputs/uspto_role_temporal_splits_with_abstracts
 ```
 
-## Step 1: construct the task tree
+## 2 Task Tree and Role Construction
+
+### 2.1 Construct the task tree
 
 For task `P`, the code begins with its direct FoS or CPC nodes. It follows parent links to add connector ancestors, merges overlapping paths, and attaches every retained top-level node to the virtual root `__root__`.
 
@@ -165,7 +136,7 @@ python scripts/generate_stage1_task_node_role_descriptions.py \
 
 This dry run writes `stage1_task_node_role_prompts.jsonl` and `run_config.json`.
 
-## Step 2: generate and embed task-specific roles
+### 2.2 Generate and embed task-specific roles
 
 The `grounded_ancestor_owned` prompt used by the paper enforces four important constraints:
 
@@ -212,7 +183,7 @@ python scripts/embed_jsonl_texts_openai_parallel.py \
 
 The paper also evaluates GPT-OSS-20B for role generation and multilingual-e5-large-instruct for embeddings. Downstream code is unchanged as long as role and history vectors use the same encoder and dimension.
 
-## Step 3: build time-filtered node-conditioned expert profiles
+### 2.3 Build time-filtered node-conditioned expert profiles
 
 Each historical paper or patent is embedded once. The trainer then computes Equation 2 on demand:
 
@@ -236,7 +207,9 @@ For DBLP, `scripts/export_history_paper_fos_weights.py` produces the taxonomy we
 
 The central implementation is in `Stage1SmokeDataset`, `load_author_node_history_weights_from_paper_fos`, `author_node_vector`, and `alpha_weighted_expert_embeddings` in `src/stage1_smoke_training.py`.
 
-## Step 4: build citation-aware PU weights
+## 3 Weakly Supervised Role Alignment
+
+### 3.1 Build citation-aware PU weights
 
 The observed team is positive, but an unobserved expert is not necessarily irrelevant. Citation proximity therefore reduces the loss weight of plausible false negatives.
 
@@ -275,7 +248,7 @@ python scripts/build_stage1_negative_schedule.py \
   --prox-bias 1
 ```
 
-## Step 5: train weakly supervised role alignment
+### 3.2 Train the role-alignment model
 
 Stage 1 receives only the observed author set. It never receives node-owner labels.
 
@@ -288,7 +261,7 @@ For every task node:
 - `compute_batch_loss` implements Equation 7;
 - `identity_regularization_loss` limits distortion of the frozen embedding geometry.
 
-`Stage1ProjectionModel` defines role and expert projections, but the paper configuration freezes the expert projection at identity. Only the 1,536-dimensional role-side map is trained.
+`Stage1ProjectionModel` defines role and expert projections, but the paper configuration freezes the expert projection at identity. Only the 1,536-dimensional role-side map is trained. The canonical runner expresses `objective_mode=full` equivalently as `configured` with `positive_pool_mode=mil` and `negative_reliability_mode=citation_pu`.
 
 ```text
 projection_dim=1536
@@ -298,8 +271,6 @@ identity_reg=0.01
 tau=0.07
 tau_m=0.1
 objective_mode=full
-# Equivalent runner form: configured + positive_pool_mode=mil
-# + negative_reliability_mode=citation_pu
 negative_mode=v7
 negative_pool_mode=global
 global_negative_sample_size=128
@@ -322,7 +293,7 @@ STAGE1_PYTHON=python3 STAGE1_DEVICE=auto \
 
 Outputs include `config.json`, `train_log.tsv`, `summary.json`, and one checkpoint per epoch under `checkpoints/`.
 
-## Step 6: select Stage 1 and retrieve candidates
+### 3.3 Select Stage 1 and retrieve candidates
 
 `scripts/select_stage1_projector_on_validation.py` evaluates every Stage-1 epoch on the external 2018 validation split. For each epoch, it retrieves per-node Top-M experts for `M in {1,3,5,10,20,50}`.
 
@@ -335,7 +306,9 @@ The selection score is mean micro recall over `M in {1,3,5,10}`, with the earlie
 
 Selection evidence is stored in `selection.json` and `validation_epoch_metrics.tsv`. At inference, the union of the per-node Top-20 lists is passed to the structured stage.
 
-## Step 7: generate assignment-aware teacher cuts
+## 4 Responsibility Partitioning and Assignment
+
+### 4.1 Generate assignment-aware teacher cuts
 
 Training rosters identify participants but not their responsibilities. The structured teacher converts each observed roster into edge-cut pseudo-labels.
 
@@ -362,7 +335,7 @@ TEACHER_PYTHON=python3 TEACHER_DEVICE=cpu \
 
 The main setting is `region_score_mode=mean_all`. Outputs include `edge_labels.tsv`, `region_assignments.tsv`, `cut_summary.tsv`, `per_paper.jsonl`, and `run_config.json`.
 
-## Step 8: train the hierarchy-aware boundary student
+### 4.2 Train the hierarchy-aware boundary student
 
 The Stage-2 student predicts whether every parent-child edge is a responsibility boundary.
 
@@ -394,13 +367,13 @@ python scripts/train_stage2_cut_classifier.py \
 
 The checkpoint with the best internal-development edge F1 at threshold 0.5 is saved as `best_model.pt`. DBLP's packaged model selected epoch 7. The paper reports USPTO epoch 10, but that Stage-2 checkpoint was absent from the source workspace.
 
-## Step 9: choose the global cut threshold
+### 4.3 Choose the global cut threshold
 
 After fixing the Stage-2 checkpoint, `scripts/tune_stage2_v7_cut_threshold.py` evaluates thresholds from 0.05 through 0.95 in increments of 0.01 on the external 2018 validation set.
 
 For each threshold it cuts edges, forms connected components, retrieves the per-node Top-20 union, assigns one expert per region, and computes task-macro variable-size F1. The paper reports `xi=0.70` for both datasets. The selected value and full grid are written under `best_threshold.json` and the accompanying TSV files.
 
-## Step 10: run formal structured inference
+### 4.4 Run formal structured inference
 
 `scripts/evaluate_stage2_cut_classifier_official.py` implements Equations 13 and 14. For each 2019 task it:
 
@@ -428,7 +401,7 @@ The number of connected regions is the native predicted team size.
 
 The paper's main decoder uses independent fixed-threshold cuts followed by Hungarian assignment. The optional `--assignment-aware` mode in `src/stage2_assignment_aware.py` is an experimental reranker, not the main decoder.
 
-## Step 11: evaluate the predictions
+## Evaluation
 
 ### Exact and team-size metrics
 
@@ -454,7 +427,7 @@ The official inference script calculates fixed-`K` precision, recall, and F1 for
 
 Saved paper outputs are mapped in [docs/RESULTS.md](docs/RESULTS.md).
 
-## Ablations and backbone variants
+### Ablations and backbone variants
 
 | Paper variant | Code switch or runner | Saved output |
 | --- | --- | --- |
@@ -467,7 +440,7 @@ Saved paper outputs are mapped in [docs/RESULTS.md](docs/RESULTS.md).
 | GPT-5-mini vs GPT-OSS-20B | `--model` in role generation | `results/ablations/backbone_sensitivity/` |
 | TE3S vs multilingual E5 | embedding model and aligned matrix paths | `results/ablations/backbone_sensitivity/` |
 
-## Packaged checkpoints and reproducibility notes
+### Packaged checkpoints and reproducibility notes
 
 | Dataset | Stage 1 | Stage 2 | Saved formal outputs |
 | --- | --- | --- | --- |

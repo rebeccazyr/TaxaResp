@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "splits": {
+    "train_5000": {
+      "records": 5000,
+      "unique_inventors": 16428,
+      "mean_team_size": 4.071,
+      "minimum_team_size": 3,
+      "minimum_history_patents": 5,
+      "minimum_history_section_jsd": 0.0318769193207192,
+      "minimum_direct_cpc_groups": 2
+    },
+    "test_2018_500": {
+      "records": 500,
+      "unique_inventors": 1977,
+      "mean_team_size": 4.086,
+      "minimum_team_size": 3,
+      "minimum_history_patents": 5,
+      "minimum_history_section_jsd": 0.03193036141909188,
+      "minimum_direct_cpc_groups": 2
+    },
+    "test_2019_500_hist_ge5": {
+      "records": 500,
+      "unique_inventors": 1978,
+      "mean_team_size": 4.062,
+      "minimum_team_size": 3,
+      "minimum_history_patents": 5,
+      "minimum_history_section_jsd": 0.031926501821292766,
+      "minimum_direct_cpc_groups": 2
+    }
+  },
+  "patent_disjoint": true,
+  "history": {
+    "pre_2018": {
+      "inventors": 17824,
+      "history_edges": 720619,
+      "unique_inventor_patent_edges": 720619,
+      "duplicate_inventor_patent_edges": 0,
+      "minimum_unique_history_patents": 5,
+      "maximum_history_year": 2017,
+      "history_patent_teams": 508754,
+      "history_team_inventor_edges": 1895684,
+      "focal_collaborator_pairs": 701201,
+      "focal_collaboration_patent_edges": 2353305,
+      "focal_inventors_with_collaborators": 17819,
+      "focal_inventors_without_collaborators": 5
+    },
+    "pre_2019": {
+      "inventors": 1978,
+      "history_edges": 110632,
+      "unique_inventor_patent_edges": 110632,
+      "duplicate_inventor_patent_edges": 0,
+      "minimum_unique_history_patents": 5,
+      "maximum_history_year": 2018,
+      "history_patent_teams": 84650,
+      "history_team_inventor_edges": 343068,
+      "focal_collaborator_pairs": 92263,
+      "focal_collaboration_patent_edges": 387796,
+      "focal_inventors_with_collaborators": 1978,
+      "focal_inventors_without_collaborators": 0
+    }
+  }
+}

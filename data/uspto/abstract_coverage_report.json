@@ -1,0 +1,161 @@
+{
+  "abstract_source": {
+    "mtime_ns": 1737991032000000000,
+    "path": "./data/raw/uspto_patentsview_2024/g_patent_abstract.tsv",
+    "size_bytes": 5998357814
+  },
+  "copied_support_files": 23,
+  "empty_abstract_patent_id_examples": [
+    "5274240",
+    "5369929",
+    "6340329",
+    "6359736",
+    "6362648",
+    "6362650",
+    "6373784",
+    "6377513",
+    "6380945",
+    "6389095",
+    "6400744",
+    "6412023",
+    "6424184",
+    "6427156",
+    "6443742",
+    "6452449",
+    "6455683",
+    "6459908",
+    "6463005",
+    "6469948",
+    "6472315",
+    "6474559",
+    "6489824",
+    "6496879",
+    "6498765",
+    "6512609",
+    "6526557",
+    "6532579",
+    "6569195",
+    "6571026",
+    "6573749",
+    "6593936",
+    "6603332",
+    "6621325",
+    "6633524",
+    "6648445",
+    "6661467",
+    "6665231",
+    "6670631",
+    "6681269",
+    "6687620",
+    "6690236",
+    "6697591",
+    "6700355",
+    "6703992",
+    "6708191",
+    "6717887",
+    "6749404",
+    "6757533",
+    "6757886",
+    "6758589",
+    "6777978",
+    "6782155",
+    "6782459",
+    "6795043",
+    "6795536",
+    "6806771",
+    "6806890",
+    "6812644",
+    "6816095",
+    "6819330",
+    "6821004"
+  ],
+  "input_files": {
+    "./outputs/uspto_role_temporal_splits/history_pre_2018/history_patent_texts.jsonl": {
+      "records": 508754,
+      "unique_patent_ids": 508754
+    },
+    "./outputs/uspto_role_temporal_splits/history_pre_2019/history_patent_texts.jsonl": {
+      "records": 84650,
+      "unique_patent_ids": 84650
+    },
+    "./outputs/uspto_role_temporal_splits/test_2018_500.jsonl": {
+      "records": 500,
+      "unique_patent_ids": 500
+    },
+    "./outputs/uspto_role_temporal_splits/test_2019_500_hist_ge5.jsonl": {
+      "records": 500,
+      "unique_patent_ids": 500
+    },
+    "./outputs/uspto_role_temporal_splits/train_5000.jsonl": {
+      "records": 5000,
+      "unique_patent_ids": 5000
+    }
+  },
+  "missing_patent_id_examples": [],
+  "output_dataset_dir": "./outputs/uspto_role_temporal_splits_with_abstracts",
+  "output_files": {
+    "history_pre_2018/history_patent_texts.jsonl": {
+      "abstract_characters": 363602725,
+      "abstract_coverage": 0.9998879615688525,
+      "maximum_year": 2017,
+      "minimum_year": 1976,
+      "records": 508754,
+      "records_with_abstract": 508697,
+      "records_without_abstract": 57,
+      "unique_patent_ids": 508754
+    },
+    "history_pre_2019/history_patent_texts.jsonl": {
+      "abstract_characters": 59719242,
+      "abstract_coverage": 0.9998818665091553,
+      "maximum_year": 2018,
+      "minimum_year": 1976,
+      "records": 84650,
+      "records_with_abstract": 84640,
+      "records_without_abstract": 10,
+      "unique_patent_ids": 84650
+    },
+    "test_2018_500.jsonl": {
+      "abstract_characters": 340422,
+      "abstract_coverage": 1.0,
+      "maximum_year": 2018,
+      "minimum_year": 2018,
+      "records": 500,
+      "records_with_abstract": 500,
+      "records_without_abstract": 0,
+      "unique_patent_ids": 500
+    },
+    "test_2019_500_hist_ge5.jsonl": {
+      "abstract_characters": 336065,
+      "abstract_coverage": 1.0,
+      "maximum_year": 2019,
+      "minimum_year": 2019,
+      "records": 500,
+      "records_with_abstract": 500,
+      "records_without_abstract": 0,
+      "unique_patent_ids": 500
+    },
+    "train_5000.jsonl": {
+      "abstract_characters": 3449504,
+      "abstract_coverage": 1.0,
+      "maximum_year": 2018,
+      "minimum_year": 2018,
+      "records": 5000,
+      "records_with_abstract": 5000,
+      "records_without_abstract": 0,
+      "unique_patent_ids": 5000
+    }
+  },
+  "scan": {
+    "conflicting_duplicate_rows": 0,
+    "duplicate_requested_rows": 0,
+    "elapsed_seconds": 145.96,
+    "empty_abstracts": 62,
+    "matched_unique_patent_ids": 552817,
+    "missing_from_abstract_table": 0,
+    "nonempty_abstracts": 552755,
+    "requested_unique_patent_ids": 552817,
+    "source_rows_scanned": 9075421
+  },
+  "schema_version": 1,
+  "source_dataset_dir": "./outputs/uspto_role_temporal_splits"
+}

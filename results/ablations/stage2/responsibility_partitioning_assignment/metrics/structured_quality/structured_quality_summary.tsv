@@ -1,0 +1,4 @@
+dataset	method	tasks	assignment_source	functional_coverage	owner_fit	expertise_diversity	responsibility_compactness	load_cv	load_imbalance
+dblp	seed13_local_teacher	500	outputs/stage2_ablations/responsibility_partitioning_assignment/seed13/local_teacher/test_2019	0.6494646043351605	0.4492241547005485	0.23123009901337316	0.9731478133571213	0.758629997653913	0.37833567301105314
+dblp	seed13_local_edge	500	outputs/stage2_ablations/responsibility_partitioning_assignment/seed13/local_edge/test_2019	0.6179423743919952	0.41231408668424574	0.19345724786125662	0.9635043781745319	0.9509795027758472	0.5358504481538479
+dblp	seed13_independent_owner	500	outputs/stage2_ablations/responsibility_partitioning_assignment/seed13/independent_owner/test_2019	0.5517130244337748	0.40648082452210355	0.17649501042177826	0.9421815907512977	0.8772198697259788	0.6133913474054337

@@ -1,0 +1,13 @@
+{
+  "tasks_jsonl": "outputs/role_training_splits_author_count3_jsd_l0_ge0p03186_highconf2/train_5000.jsonl",
+  "role_descriptions_jsonl": "outputs/dblp_role_descriptions_gpt5mini_grounded_ancestor_owned/train_5000/stage1_task_node_role_descriptions.jsonl",
+  "out_jsonl": "outputs/stage1_grounded_ancestor_owned_inputs/dblp/train_3000.jsonl",
+  "source_tasks": 5000,
+  "selected_tasks": 3000,
+  "role_papers": 3000,
+  "role_rows": 42312,
+  "task_order": "source_jsonl_order",
+  "tasks_jsonl_sha256": "3fb1efa0493c66f2ec2d2639a4ad6627870e31e1d5e7be444e6b442aeb1663a1",
+  "role_descriptions_jsonl_sha256": "1e4e5a0497a3f4c01d181d15eff1d74d8fb05a722dce2c7b6314c8bb57e0f695",
+  "out_jsonl_sha256": "512c15753657c3d8acaf67b3e737eb989db5613dcdc478d507d5099bf67b9b81"
+}

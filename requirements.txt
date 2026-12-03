@@ -1,0 +1,14 @@
+numpy
+scipy
+scikit-learn
+python-igraph
+torch
+transformers
+tqdm
+psutil
+matplotlib
+openai
+tiktoken
+together
+pytest
+

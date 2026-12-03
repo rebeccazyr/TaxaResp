@@ -1,0 +1,8 @@
+resource	version_or_date	url	local_use	note
+AMiner DBLP+Citation	V12	https://www.aminer.cn/aboutus/en-US/articles/655db2202ab17a072284bc0c	DBLP papers authors citations MAG FoS	Local file is dblp.v12.json
+OpeNTF	current upstream	https://github.com/fani-lab/OpeNTF	Baseline benchmark lineage	Record exact commit before release
+dblp official XML	monthly snapshots	https://dblp.org/xml/release/	Bibliographic provenance only	Does not replace AMiner FoS and citation fields
+PatentsView fixed metadata snapshot	2024-12-31 v2	https://zenodo.org/records/15783125	USPTO abstracts citations and dictionaries	Zenodo provides file MD5 values
+PatentsView current portal	2026	https://www.uspto.gov/ip-policy/economic-research/patentsview-data	Current patent data access	Use fixed snapshot for reproducibility
+USPTO CPC	current	https://www.uspto.gov/patents/search/classification-standards-and-development	CPC hierarchy and titles	Record scheme version used by the experiment
+

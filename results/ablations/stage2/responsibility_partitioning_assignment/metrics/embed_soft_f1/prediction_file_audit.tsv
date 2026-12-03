@@ -1,0 +1,4 @@
+prediction_file	dataset	source_rows	source_unique_tasks	canonical_tasks	missing_canonical_tasks	unknown_source_tasks	ground_truth_mismatches	variants
+outputs/stage2_ablations/responsibility_partitioning_assignment/metrics/prediction_files/seed13_independent_owner.jsonl	DBLP	500	500	500	0	0	0	1
+outputs/stage2_ablations/responsibility_partitioning_assignment/metrics/prediction_files/seed13_local_edge.jsonl	DBLP	500	500	500	0	0	0	1
+outputs/stage2_ablations/responsibility_partitioning_assignment/metrics/prediction_files/seed13_local_teacher.jsonl	DBLP	500	500	500	0	0	0	1

@@ -1,0 +1,2 @@
+dataset	method	tasks	assignment_source	functional_coverage	owner_fit	expertise_diversity	responsibility_compactness	load_cv	load_imbalance
+dblp	raw_cosine	500	outputs/representation_ablations/raw_cosine/formal_test_2019_topm20	0.7157102016203309	0.5449324987122792	0.2003617107448351	0.9461593920277948	1.0960147286394806	0.5513825843328273

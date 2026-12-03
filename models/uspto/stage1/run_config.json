@@ -1,0 +1,34 @@
+{
+  "dataset": "uspto",
+  "checkpoint_dir": "outputs/stage1_training/uspto_grounded_ancestor_owned_gpt5mini_text_embedding3small_v7_global_b128_train3000_seed13/checkpoints",
+  "out_dir": "outputs/stage1_validation_selection/uspto_grounded_gpt5mini_text3small_v7_train3000_corrected_full_validation_history",
+  "sample_jsonl": "outputs/uspto_role_temporal_splits_with_abstracts/test_2018_500.jsonl",
+  "candidate_pool_sample_jsonl": "outputs/uspto_role_temporal_splits_with_abstracts/test_2018_500.jsonl",
+  "role_descriptions_jsonl": "outputs/uspto_role_descriptions_gpt5mini_grounded_ancestor_owned/validation_2018_500/stage1_task_node_role_descriptions.jsonl",
+  "role_ids_tsv": "outputs/uspto_role_descriptions_gpt5mini_grounded_ancestor_owned/validation_2018_500/role_description_embedding_ids.tsv",
+  "role_embeddings": "outputs/uspto_role_descriptions_gpt5mini_grounded_ancestor_owned/validation_2018_500/role_description_embeddings.npy",
+  "history_author_papers_tsv": "outputs/stage1_grounded_ancestor_owned_inputs/uspto/validation_2018_history_inputs/author_history_papers.tsv",
+  "history_ids_tsv": "outputs/uspto_role_temporal_splits_with_abstracts/history_embeddings_openai/history_paper_embedding_ids.tsv",
+  "history_embeddings": "outputs/uspto_role_temporal_splits_with_abstracts/history_embeddings_openai/history_paper_embeddings.npy",
+  "history_paper_node_weights_tsv": "outputs/stage1_grounded_ancestor_owned_inputs/uspto/validation_2018_history_inputs/history_paper_fos_weights.tsv",
+  "fos_map_tsv": "outputs/stage1_grounded_ancestor_owned_inputs/uspto/validation_2018_history_inputs/cpc_node_map.tsv",
+  "resolver_source": "generated from USPTO direct CPC codes",
+  "m_grid": [
+    1,
+    3,
+    5,
+    10,
+    20,
+    50
+  ],
+  "selection_m_grid": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "device": "cuda",
+  "max_papers": 0,
+  "evaluated_tasks": 500,
+  "candidate_experts": 1977
+}

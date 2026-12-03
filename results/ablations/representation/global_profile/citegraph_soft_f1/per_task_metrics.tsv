@@ -1,0 +1,501 @@
+dataset	prediction_file	method	variant	louvain_resolution	paper_id	source_row_present	source_status	predicted_count	gold_count	exact_hits	exact_precision	exact_recall	exact_f1	citegraph_soft_hits	citegraph_soft_precision	citegraph_soft_recall	citegraph_soft_f1	exact_matched_pairs	citegraph_soft_matched_pairs	missing_prediction_block_count	missing_prediction_block_ids	missing_gold_block_count	missing_gold_block_ids
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2962975498	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2941027961	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2972515954	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2600367557:2600367557	2600367557:2600367557	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2964387527	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2051772855:2051772855	2051772855:2051772855	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2917917047	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2955706281	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2964010725	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2945607619	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2949478108	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2572127560:2572127560	2572127560:2572127560	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2898526707	1	present	2	5	0	0.0	0.0	0.0	1	0.5	0.2	0.28571428571428575		1596863116:2101552792	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2964243445	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2699795273:2699795273	2699795273:2699795273	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2925043900	1	present	3	3	1	0.3333333333333333	0.3333333333333333	0.3333333333333333	1	0.3333333333333333	0.3333333333333333	0.3333333333333333	2098065800:2098065800	2098065800:2098065800	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2806573192	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2996130454	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	2140911287:2140911287	2140911287:2140911287	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2916339809	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	151939888:151939888	151939888:151939888	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2955967180	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2547148860:2547148860	2547148860:2547148860	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2943585600	1	present	1	8	1	1.0	0.125	0.2222222222222222	1	1.0	0.125	0.2222222222222222	2505059990:2505059990	2505059990:2505059990	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2959398410	1	present	1	5	0	0.0	0.0	0.0	1	1.0	0.2	0.33333333333333337		82634245:2617697395	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2904789945	1	present	2	4	1	0.5	0.25	0.3333333333333333	2	1.0	0.5	0.6666666666666666	2437498400:2437498400	2437498400:2437498400|2008753996:2112445829	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963431009	1	present	1	5	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2964842699	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2313467817:2313467817	2313467817:2313467817	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	3000545576	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2746240001	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2099745424:2099745424	2099745424:2099745424	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2561721141	1	present	2	4	1	0.5	0.25	0.3333333333333333	1	0.5	0.25	0.3333333333333333	2240251401:2240251401	2240251401:2240251401	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2993316976	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	1244198842:1244198842	1244198842:1244198842	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2894786170	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2971844379	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2971066766	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2972475147	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2597182638:2597182638	2597182638:2597182638	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2734503711	1	present	2	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2988004963	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2775802176:2775802176	2775802176:2775802176	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2982781920	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	19144235:19144235	19144235:19144235	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2951884559	1	present	1	3	0	0.0	0.0	0.0	1	1.0	0.3333333333333333	0.5		2713664946:2898338136	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2913651287	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2251687102:2251687102	2251687102:2251687102	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	3007018348	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2226130248:2226130248	2226130248:2226130248	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2962807966	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2169750549:2169750549	2169750549:2169750549	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2954732300	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	280051411:280051411	280051411:280051411	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2921037319	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2886559580	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2166976532:2166976532	2166976532:2166976532	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2969882949	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2003804935:2003804935	2003804935:2003804935	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2788662767	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2592400607:2592400607	2592400607:2592400607	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2949677082	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	2028798835:2028798835	2028798835:2028798835	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2922041468	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2495031695:2495031695	2495031695:2495031695	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2964164350	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	11847375:11847375	11847375:11847375	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2904250660	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2792059558	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2223543941:2223543941	2223543941:2223543941	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2942775600	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2225829045:2225829045	2225829045:2225829045	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2900776868	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2655341894:2655341894	2655341894:2655341894	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2888527098	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2107718057:2107718057	2107718057:2107718057	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2972923404	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2497311254:2497311254	2497311254:2497311254	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2884987749	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2123150091:2123150091	2123150091:2123150091	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2952638384	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2912816250	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2913823566	1	present	1	7	1	1.0	0.14285714285714285	0.25	1	1.0	0.14285714285714285	0.25	2226970696:2226970696	2226970696:2226970696	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2897429844	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	2402556520:2402556520	2402556520:2402556520	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2976883600	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2136743456:2136743456	2136743456:2136743456	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2947585627	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	2154641657:2154641657	2154641657:2154641657	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2933044832	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	1987647236:1987647236	1987647236:1987647236	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2985891137	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	2237743059:2237743059	2237743059:2237743059	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2904294499	1	present	1	5	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2951683050	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	2980893309:2980893309	2980893309:2980893309	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2912464544	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	280301540:280301540	280301540:280301540	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2903502793	1	present	1	5	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2915692302	1	present	1	5	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2883077902	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2097510966:2097510966	2097510966:2097510966	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2954603400	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2982457430	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2276770690:2276770690	2276770690:2276770690	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2945019311	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2125157600:2125157600	2125157600:2125157600	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2956073878	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2134484892:2134484892	2134484892:2134484892	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2946461156	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2906810621	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	161286830:161286830	161286830:161286830	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2895820455	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2198435190:2198435190	2198435190:2198435190	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2918252648	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2911195052	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	2636317470:2636317470	2636317470:2152823110	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2976537489	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2133916385:2133916385	2133916385:2133916385	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2900117361	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2981184458	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2147944552:2147944552	2147944552:2147944552	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2918010644	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2582418829:2582418829	2582418829:2582418829	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2905338725	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2064741234:2064741234	2064741234:2064741234	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2912068744	1	present	1	5	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2969886029	1	present	2	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2926312400	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2713664946:2713664946	2713664946:2713664946	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2912499616	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2412839299:2412839299	2412839299:2412839299	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2939581859	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2800117252	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2944856603	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2303821730:2303821730	2303821730:2303821730	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2939900549	1	present	2	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2900908673	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2286070197:2286070197	2286070197:2286070197	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2962664652	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2968568868	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2920322937	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	300281296:300281296	300281296:1753814246	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2948010559	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2665467349:2665467349	2665467349:2665467349	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2968835533	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2230013817:2230013817	2230013817:2230013817	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2961914020	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2590111504:2590111504	2590111504:2590111504	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	3004293532	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2116579100:2116579100	2116579100:2164603628	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2949528210	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2923135776	1	present	1	5	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	3003931580	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2150301229:2150301229	2150301229:2150301229	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2971550423	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2335974001:2335974001	2335974001:2335974001	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2902160827	1	present	2	4	1	0.5	0.25	0.3333333333333333	1	0.5	0.25	0.3333333333333333	2593456977:2593456977	2593456977:2593456977	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2974202203	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	1204876068:1204876068	1204876068:1204876068	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2965674737	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2941038570	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	2284555775:2284555775	2284555775:2284555775	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963794885	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2597045720:2597045720	2597045720:2597045720	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2964475626	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2131365749:2131365749	2131365749:2131365749	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	3004010150	1	present	1	3	0	0.0	0.0	0.0	1	1.0	0.3333333333333333	0.5		2102101654:2787403212	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2956126358	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2025494346:2025494346	2025494346:2025494346	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2967150317	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2230046863:2230046863	2230046863:2230046863	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2953967698	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2967034884	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2495768112:2495768112	2495768112:2495768112	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2904633240	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	2156605223:2156605223	2156605223:2156605223	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2805537460	1	present	1	6	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2935165345	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	2110245233:2110245233	2110245233:2110245233	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2968062200	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2964263244	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2291748885:2291748885	2291748885:2291748885	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2991614091	1	present	2	5	1	0.5	0.2	0.28571428571428575	2	1.0	0.4	0.5714285714285715	2303057390:2303057390	2303057390:2303057390|2027089006:2123079730	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2949952262	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2102312472:2102312472	2102312472:2102312472	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2942157089	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2944902584	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2945301793	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2951315160	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2913910191	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2495090383:2495090383	2495090383:2495090383	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2910010166	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2151066706:2151066706	2151066706:2151066706	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2914853696	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2228833885:2228833885	2228833885:2228833885	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2964041258	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2257134100:2257134100	2257134100:2257134100	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2943799979	1	present	1	8	1	1.0	0.125	0.2222222222222222	1	1.0	0.125	0.2222222222222222	1976095945:1976095945	1976095945:1976095945	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2917436046	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2078200482:2078200482	2078200482:2078200482	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2783716124	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2896918951	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2462658586:2462658586	2462658586:2462658586	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2923800246	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	1777548697:1777548697	1777548697:1777548697	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2897250686	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	2507397278:2507397278	2507397278:2507397278	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2950005559	1	present	1	7	1	1.0	0.14285714285714285	0.25	1	1.0	0.14285714285714285	0.25	1986473164:1986473164	1986473164:2109311327	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2942278707	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2227173079:2227173079	2227173079:2227173079	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2942182705	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2967763543	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2966003725	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	933973968:933973968	933973968:933973968	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2943560007	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2001306915:2001306915	2001306915:2001306915	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2913746623	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2920698236	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2306315222:2306315222	2306315222:2306315222	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2947987120	1	present	2	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2945797851	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2911740166	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2317997196:2317997196	2317997196:2317997196	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2984653719	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2231677518:2231677518	2231677518:2231677518	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2941344574	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2194908618:2194908618	2194908618:2194908618	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2951390456	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2972509819	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2937829825	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2949489529	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2232477508:2232477508	2232477508:2232477508	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2947212026	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963035373	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2922480842	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2506182922:2506182922	2506182922:2506182922	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2945912251	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2147971893:2147971893	2147971893:2147971893	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2980444781	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2103648324:2103648324	2103648324:2103648324	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963652799	1	present	3	4	2	0.6666666666666666	0.5	0.5714285714285715	2	0.6666666666666666	0.5	0.5714285714285715	2140029416:2140029416|1411549585:1411549585	2140029416:2140029416|1411549585:1411549585	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2910886655	1	present	1	3	0	0.0	0.0	0.0	1	1.0	0.3333333333333333	0.5		2147944552:1540760238	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2949012968	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2067909814:2067909814	2067909814:2067909814	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2945252872	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2346303750:2346303750	2346303750:2346303750	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2901554718	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2230397708:2230397708	2230397708:2230397708	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2952041437	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2028798835:2028798835	2028798835:2028798835	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2905581330	1	present	1	8	0	0.0	0.0	0.0	1	1.0	0.125	0.2222222222222222		2251133735:2916516732	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2962492007	1	present	1	5	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2579104701	1	present	2	4	2	1.0	0.5	0.6666666666666666	2	1.0	0.5	0.6666666666666666	2063786509:2063786509|2044531097:2044531097	2063786509:2063786509|2044531097:2044531097	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2901704000	1	present	1	6	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2942495984	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2501402838:2501402838	2501402838:2501402838	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2969868580	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2107105508:2107105508	2107105508:2107105508	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2982466244	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2948891973	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	3003127467	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2959312668	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2701303639:2701303639	2701303639:2701303639	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2986667521	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2576061846:2576061846	2576061846:2576061846	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2947805595	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2014918250:2014918250	2014918250:126760741	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2968505429	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2138095018:2138095018	2138095018:2138095018	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2777310340	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2309224763:2309224763	2309224763:2309224763	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2976713597	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2899025451	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2031695013:2031695013	2031695013:2031695013	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2899869485	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2182734083:2182734083	2182734083:2182734083	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2911461558	1	present	1	3	0	0.0	0.0	0.0	1	1.0	0.3333333333333333	0.5		2097510966:2137399151	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2773688097	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2224882077:2224882077	2224882077:2224882077	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2993255906	1	present	2	3	0	0.0	0.0	0.0	1	0.5	0.3333333333333333	0.4		1803667694:2303071695	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2951014887	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2245613908:2245613908	2245613908:2245613908	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2973657051	1	present	2	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2945511076	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2474858325:2474858325	2474858325:2474858325	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2946470536	1	present	2	5	1	0.5	0.2	0.28571428571428575	1	0.5	0.2	0.28571428571428575	2743281068:2743281068	2743281068:2743281068	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2972421611	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2085264183:2085264183	2085264183:2085264183	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2937789468	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2804312425:2804312425	2804312425:2804312425	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2923252998	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2977537508	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2655150923:2655150923	2655150923:2655150923	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2951384661	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2634960625:2634960625	2634960625:2634960625	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2971633328	1	present	2	5	1	0.5	0.2	0.28571428571428575	1	0.5	0.2	0.28571428571428575	2135756881:2135756881	2135756881:2135756881	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2945741995	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	671254235:671254235	671254235:671254235	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2944490499	1	present	1	6	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2958645191	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2651747999:2651747999	2651747999:2651747999	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2899954294	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2309556828:2309556828	2309556828:2309556828	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2909946301	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2529947753:2529947753	2529947753:2529947753	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2914064919	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2586107464:2586107464	2586107464:2586107464	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2970214542	1	present	1	7	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2927445349	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2059349508:2059349508	2059349508:2059349508	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2928128328	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2967171608	1	present	1	6	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2732130497	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2304095682:2304095682	2304095682:2304095682	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2911638099	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	731633688:731633688	731633688:731633688	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2939716180	1	present	2	5	1	0.5	0.2	0.28571428571428575	1	0.5	0.2	0.28571428571428575	2123465690:2123465690	2123465690:2018911135	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2929070794	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2610164396:2610164396	2610164396:2610164396	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2964063875	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2787441346:2787441346	2787441346:2787441346	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963480821	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	2705022813:2705022813	2705022813:2705022813	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2951098173	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2563054708:2563054708	2563054708:2563054708	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2952679563	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2548753132	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2106768016:2106768016	2106768016:2109108726	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2966984528	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2923566042	1	present	1	3	0	0.0	0.0	0.0	1	1.0	0.3333333333333333	0.5		2157316136:2732810514	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2933971328	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	1974060529:1974060529	1974060529:1974060529	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2945562217	1	present	2	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2900510321	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	2103538734:2103538734	2103538734:2103538734	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2966132891	1	present	1	5	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2984744193	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2137020548:2137020548	2137020548:2137020548	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2972610944	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	2096071985:2096071985	2096071985:2096071985	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2993209339	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2942531451	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	1844188370:1844188370	1844188370:1844188370	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2951744129	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2785884426:2785884426	2785884426:2785884426	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2983746621	1	present	2	5	0	0.0	0.0	0.0	1	0.5	0.2	0.28571428571428575		135837979:156861098	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963966574	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2229813077:2229813077	2229813077:2229813077	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2949144621	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2143855967:2143855967	2143855967:2143855967	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2970464009	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2696929422:2696929422	2696929422:2696929422	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2928287369	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2136426091:2136426091	2136426091:2136426091	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2916185671	1	present	1	5	0	0.0	0.0	0.0	1	1.0	0.2	0.33333333333333337		2105484610:2304101788	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2952548809	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	2223824865:2223824865	2223824865:2223824865	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963227409	1	present	2	5	1	0.5	0.2	0.28571428571428575	1	0.5	0.2	0.28571428571428575	2291497107:2291497107	2291497107:2291497107	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2911363511	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2567748023:2567748023	2567748023:2567748023	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2951502268	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2095728525:2095728525	2095728525:2095728525	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2943782076	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2608247050:2608247050	2608247050:2608247050	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963705720	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2223461391:2223461391	2223461391:2223461391	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2906578628	1	present	2	7	0	0.0	0.0	0.0	2	1.0	0.2857142857142857	0.4444444444444445		2241886458:2125956071|1913271455:2317810838	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2940734236	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2569242414:2569242414	2569242414:2569242414	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	3003763820	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2223019414:2223019414	2223019414:2223019414	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2944775756	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2230394843:2230394843	2230394843:2230394843	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2919610866	1	present	1	7	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2899623372	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2095989772:2095989772	2095989772:2095989772	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2946805217	1	present	1	7	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2958111171	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2170470221:2170470221	2170470221:2170470221	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2921604527	1	present	2	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2879223990	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2969733729:2969733729	2969733729:2969733729	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963196945	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2884213470:2884213470	2884213470:2884213470	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2930043978	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2808573796	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2168786017:2168786017	2168786017:2168786017	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2946709761	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2936211554	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2967762320	1	present	1	5	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2979929042	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2115182284:2115182284	2115182284:2115182284	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2965281730	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2648789527:2648789527	2648789527:2648789527	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2985123478	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2951216812	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	2780573815:2780573815	2780573815:2780573815	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	3003095395	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2947158920	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2891790212	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2070850368:2070850368	2070850368:2070850368	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2952669161	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2915116423	1	present	1	6	0	0.0	0.0	0.0	1	1.0	0.16666666666666666	0.2857142857142857		2698308567:2285015872	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2976973748	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2995924034	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	3006224145	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2502670408:2502670408	2502670408:2502670408	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2884334149	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	2261938478:2261938478	2261938478:2261938478	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2951278921	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2914234035	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2921974495	1	present	2	4	1	0.5	0.25	0.3333333333333333	2	1.0	0.5	0.6666666666666666	229858904:229858904	229858904:229858904|1980791946:2658917039	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2920603912	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2096328966:2096328966	2096328966:2096328966	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2981939605	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2886821391:2886821391	2886821391:2886821391	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2883868339	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2068885000:2068885000	2068885000:2068885000	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2761301729	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2915423609:2915423609	2915423609:2915423609	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2768844309	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2120212487:2120212487	2120212487:2120212487	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2908407405	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2782237878:2782237878	2782237878:2782237878	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2951117356	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	1972663524:1972663524	1972663524:1972663524	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963629112	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2038004533:2038004533	2038004533:2038004533	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2913651928	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2939103175	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2572338815:2572338815	2572338815:2572338815	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2964210434	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2595415210:2595415210	2595415210:2595415210	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2940923056	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2505271812:2505271812	2505271812:2505271812	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2903866873	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2959994531	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2032443537:2032443537	2032443537:2032443537	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2794791586	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	2030924234:2030924234	2030924234:2030924234	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2967111204	1	present	1	6	0	0.0	0.0	0.0	1	1.0	0.16666666666666666	0.2857142857142857		2109108726:2033772758	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963587437	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2422473260:2422473260	2422473260:2422473260	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2996298024	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2043886014:2043886014	2043886014:2043886014	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2921859993	1	present	1	5	0	0.0	0.0	0.0	1	1.0	0.2	0.33333333333333337		2113857198:2006139629	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2794427429	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2479806630:2479806630	2479806630:2479806630	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2925642428	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	2671050761:2671050761	2671050761:2671050761	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2946233355	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2117301793:2117301793	2117301793:2117301793	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2931007377	1	present	1	4	0	0.0	0.0	0.0	1	1.0	0.25	0.4		1993709566:2134258167	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2950480046	1	present	1	3	0	0.0	0.0	0.0	1	1.0	0.3333333333333333	0.5		610840378:2224270145	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2907484247	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2136710742:2136710742	2136710742:2136710742	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2935349488	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2768455292:2768455292	2768455292:2768455292	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2973679355	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2048456214:2048456214	2048456214:2048456214	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2972278907	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	2515813152:2515813152	2515813152:2515813152	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2979863884	1	present	1	4	0	0.0	0.0	0.0	1	1.0	0.25	0.4		2062960052:271226696	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2968510901	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2124413495:2124413495	2124413495:2124413495	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	3008917925	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2151085564:2151085564	2151085564:2151085564	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2945070029	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	597681258:597681258	597681258:597681258	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2949962229	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	1973140314:1973140314	1973140314:1973140314	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2913392022	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2418788470:2418788470	2418788470:2418788470	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2896067059	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2129544480:2129544480	2129544480:2129544480	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2889763968	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2956191620	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2990006751	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2966961910	1	present	1	3	0	0.0	0.0	0.0	1	1.0	0.3333333333333333	0.5		2077015896:2023099308	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2922440868	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	104576384:104576384	104576384:104576384	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963692225	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2506944393:2506944393	2506944393:2506944393	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2886696574	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2115145668:2115145668	2115145668:2115145668	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2808958252	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2900347730	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	1980791946:1980791946	1980791946:1980791946	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2922186813	1	present	2	6	1	0.5	0.16666666666666666	0.25	2	1.0	0.3333333333333333	0.5	2106593583:2106593583	2106593583:2135210208|1269631317:2116657824	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2964247959	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2952982634	1	present	1	4	0	0.0	0.0	0.0	1	1.0	0.25	0.4		2725101609:2235897584	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2962839265	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2926133619	1	present	1	6	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2955781381	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2736311223:2736311223	2736311223:2736311223	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2937679947	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2943944650	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2305457413:2305457413	2305457413:2305457413	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2975012430	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2336632031:2336632031	2336632031:2336632031	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2945443477	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2944603686	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2694792610:2694792610	2694792610:2694792610	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2947701525	1	present	2	5	1	0.5	0.2	0.28571428571428575	1	0.5	0.2	0.28571428571428575	2615045734:2615045734	2615045734:2615045734	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2900520822	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2910343334	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2774558939:2774558939	2774558939:2774558939	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2886491895	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	1964927863:1964927863	1964927863:1964927863	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963626135	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2912887065	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2320619562:2320619562	2320619562:2320619562	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2966487081	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	2805769041:2805769041	2805769041:2805769041	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2911588130	1	present	1	5	0	0.0	0.0	0.0	1	1.0	0.2	0.33333333333333337		2123271821:2028558789	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2895464064	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	411324294:411324294	411324294:411324294	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2899055739	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2698308567:2698308567	2698308567:2698308567	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2980119420	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2946338801	1	present	1	5	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2891355224	1	present	1	6	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2941521681	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	2140285085:2140285085	2140285085:2140285085	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2962923540	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2042450541:2042450541	2042450541:2042450541	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2747830384	1	present	1	6	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2913373449	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2942798629	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2904398706	1	present	1	3	0	0.0	0.0	0.0	1	1.0	0.3333333333333333	0.5		2414413891:170998723	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2947862474	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2893243126	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2421891229:2421891229	2421891229:2421891229	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2899947673	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2916697258:2916697258	2916697258:2916697258	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2968424372	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2607756918:2607756918	2607756918:2607756918	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2955070708	1	present	1	4	0	0.0	0.0	0.0	1	1.0	0.25	0.4		2166847188:2013417469	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2922408167	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	2512354225:2512354225	2512354225:2512354225	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2945890714	1	present	2	5	1	0.5	0.2	0.28571428571428575	1	0.5	0.2	0.28571428571428575	2684682166:2684682166	2684682166:2684682166	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2895891814	1	present	2	6	1	0.5	0.16666666666666666	0.25	1	0.5	0.16666666666666666	0.25	2123271821:2123271821	2123271821:2123271821	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2993293292	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	1987128262:1987128262	1987128262:1987128262	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2782221572	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2952097072	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2136072329:2136072329	2136072329:2136072329	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2951554414	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2149809093:2149809093	2149809093:2149809093	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2977961869	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2624496183:2624496183	2624496183:2624496183	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2953292318	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2710657331:2710657331	2710657331:2710657331	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2962969859	1	present	1	4	0	0.0	0.0	0.0	1	1.0	0.25	0.4		2103648324:2071984077	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2893344582	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2305180640:2305180640	2305180640:2305180640	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2945004095	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2632109016:2632109016	2632109016:2632109016	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2938827488	1	present	1	3	0	0.0	0.0	0.0	1	1.0	0.3333333333333333	0.5		2898338136:2164522516	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2923617486	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2432250479:2432250479	2432250479:2432250479	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2969209148	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	2671050761:2671050761	2671050761:2671050761	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2799797509	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2294773567:2294773567	2294773567:2294773567	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2971218822	1	present	2	4	1	0.5	0.25	0.3333333333333333	1	0.5	0.25	0.3333333333333333	2249442690:2249442690	2249442690:2249442690	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2955144878	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2232445966:2232445966	2232445966:2232445966	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2944971662	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2906773799	1	present	2	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2920701953	1	present	2	4	1	0.5	0.25	0.3333333333333333	1	0.5	0.25	0.3333333333333333	2430536818:2430536818	2430536818:2430536818	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2913382771	1	present	1	4	0	0.0	0.0	0.0	1	1.0	0.25	0.4		2305457413:1988195265	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2903665206	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2938785253	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2110937481:2110937481	2110937481:2110937481	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2897572014	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2293506833:2293506833	2293506833:2293506833	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2913563076	1	present	2	3	2	1.0	0.6666666666666666	0.8	2	1.0	0.6666666666666666	0.8	2589596924:2589596924|1552168940:1552168940	2589596924:2589596924|1552168940:1552168940	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2979040798	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2923372094	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2180257664:2180257664	2180257664:2180257664	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	3006835112	1	present	1	5	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2947657760	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2920767801	1	present	1	3	0	0.0	0.0	0.0	1	1.0	0.3333333333333333	0.5		2598431825:2230198931	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2970156808	1	present	1	5	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2978703344	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2276588954:2276588954	2276588954:2276588954	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2883621894	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2768128505:2768128505	2768128505:2768128505	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2914150940	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	88778928:88778928	88778928:88778928	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2890243058	1	present	4	3	1	0.25	0.3333333333333333	0.28571428571428575	1	0.25	0.3333333333333333	0.28571428571428575	2951727282:2951727282	2951727282:2951727282	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2902731060	1	present	3	4	1	0.3333333333333333	0.25	0.28571428571428575	2	0.6666666666666666	0.5	0.5714285714285715	2593493825:2593493825	2593493825:2593493825|1612891626:2226620431	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2991104668	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2916104401	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2965423625	1	present	1	7	1	1.0	0.14285714285714285	0.25	1	1.0	0.14285714285714285	0.25	2285765465:2285765465	2285765465:2285765465	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2944410094	1	present	1	5	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2799867512	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963924119	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	1144904746:1144904746	1144904746:1144904746	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963410010	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2871111165:2871111165	2871111165:2871111165	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2911490977	1	present	1	4	0	0.0	0.0	0.0	1	1.0	0.25	0.4		2290999210:2286557931	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2979098108	1	present	1	5	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2970569733	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2171606791:2171606791	2171606791:2171606791	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2923553765	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2657587717:2657587717	2657587717:2657587717	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2898598135	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2914285447	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2934997495	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2466076434:2466076434	2466076434:2466076434	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2959413162	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2157523914:2157523914	2157523914:2115089470	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2981995744	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2908020564	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2136013763:2136013763	2136013763:2136013763	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2967755031	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2949810513	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	2404204627:2404204627	2404204627:2404204627	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2908091000	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2182915020:2182915020	2182915020:2182915020	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2947199291	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2124413495:2124413495	2124413495:2124413495	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2808574618	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2000713891:2000713891	2000713891:2000713891	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2801793565	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2054844082:2054844082	2054844082:2054844082	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2972665987	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2580808893:2580808893	2580808893:2580808893	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2959664128	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2945185573	1	present	1	7	1	1.0	0.14285714285714285	0.25	1	1.0	0.14285714285714285	0.25	2133571096:2133571096	2133571096:2133571096	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2938574638	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2182944428:2182944428	2182944428:2182944428	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2877133098	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2966425042	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2186554501:2186554501	2186554501:2186554501	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2896325837	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	1965815087:1965815087	1965815087:2425207633	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2990938803	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	1126748653:1126748653	1126748653:1126748653	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2906658932	1	present	1	6	0	0.0	0.0	0.0	1	1.0	0.16666666666666666	0.2857142857142857		2171411754:1690634799	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2915903202	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2584201714:2584201714	2584201714:2584201714	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2795827063	1	present	2	4	2	1.0	0.5	0.6666666666666666	2	1.0	0.5	0.6666666666666666	1427345920:1427345920|143044336:143044336	1427345920:1427345920|143044336:143044336	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2985300108	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2046895292:2046895292	2046895292:2046895292	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2888742381	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2281135754:2281135754	2281135754:2281135754	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2944938209	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	2719341423:2719341423	2719341423:2719341423	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2962908427	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	2199860293:2199860293	2199860293:2199860293	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2970894719	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2511263295:2511263295	2511263295:2511263295	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2946394913	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2303722128:2303722128	2303722128:2303722128	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963681089	1	present	4	3	0	0.0	0.0	0.0	1	0.25	0.3333333333333333	0.28571428571428575		2018911135:2144937741	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2952228678	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2235263654:2235263654	2235263654:2235263654	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2969044727	1	present	1	5	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2943348190	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2661116419:2661116419	2661116419:2661116419	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963122061	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	183889704:183889704	183889704:2776679232	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2747786576	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2474485751:2474485751	2474485751:2474485751	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2900871676	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2053495866:2053495866	2053495866:2053495866	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2913394087	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2983756949	1	present	1	5	0	0.0	0.0	0.0	1	1.0	0.2	0.33333333333333337		2101335686:2137260303	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2975919779	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2903615353	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2565411871:2565411871	2565411871:2565411871	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963639915	1	present	1	6	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2972114666	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2747605377:2747605377	2747605377:2747605377	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2888472094	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	71710964:71710964	71710964:71710964	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2946090930	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	122669167:122669167	122669167:122669167	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2915860730	1	present	2	4	1	0.5	0.25	0.3333333333333333	1	0.5	0.25	0.3333333333333333	1165076649:1165076649	1165076649:2552655948	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2973078969	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	2122091461:2122091461	2122091461:2122091461	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2921343271	1	present	1	4	0	0.0	0.0	0.0	1	1.0	0.25	0.4		209177622:2317466878	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2655169759	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2959063901	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2791110983	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2073769132:2073769132	2073769132:2073769132	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2886997252	1	present	1	5	0	0.0	0.0	0.0	1	1.0	0.2	0.33333333333333337		2129140251:2137543619	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2997417103	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2780618627:2780618627	2780618627:2780618627	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2937551712	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	846874690:846874690	846874690:846874690	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2999175164	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	1634028249:1634028249	1634028249:1634028249	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2953106749	1	present	1	5	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2943327155	1	present	2	4	1	0.5	0.25	0.3333333333333333	1	0.5	0.25	0.3333333333333333	2153209818:2153209818	2153209818:2153209818	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963650574	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2338802875:2338802875	2338802875:2338802875	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2910858494	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	2127294316:2127294316	2127294316:2156924262	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963139092	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2133898147:2133898147	2133898147:2133898147	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2996977650	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2750652685:2750652685	2750652685:2750652685	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963114857	1	present	1	11	1	1.0	0.09090909090909091	0.16666666666666669	1	1.0	0.09090909090909091	0.16666666666666669	2786063924:2786063924	2786063924:2786063924	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2941358638	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2171785599:2171785599	2171785599:2171785599	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2891603646	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	2109812359:2109812359	2109812359:2109812359	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2988124614	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	569520095:569520095	569520095:569520095	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2953067464	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2939356573	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	1987296393:1987296393	1987296393:1987296393	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2947445269	1	present	2	4	0	0.0	0.0	0.0	1	0.5	0.25	0.3333333333333333		2166194670:2226734388	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2966968005	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	106583320:106583320	106583320:106583320	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2902276220	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2437867166:2437867166	2437867166:2437867166	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2965921689	1	present	2	3	0	0.0	0.0	0.0	1	0.5	0.3333333333333333	0.4		2061578944:2291851469	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2912998650	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2231699289:2231699289	2231699289:2231699289	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2946742373	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2993808170	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2479427523:2479427523	2479427523:2479427523	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2916077317	1	present	1	7	1	1.0	0.14285714285714285	0.25	1	1.0	0.14285714285714285	0.25	2651669239:2651669239	2651669239:2651669239	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2978823437	1	present	2	6	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2914739598	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2965747178	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2961684919	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2230497187:2230497187	2230497187:2230497187	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2887356891	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	304832721:304832721	304832721:1899659613	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2962985160	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2062960052:2062960052	2062960052:2062960052	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2966127803	1	present	1	9	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2962778558	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2963622009	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2163948676:2163948676	2163948676:2163948676	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2984135711	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2122218678:2122218678	2122218678:2122218678	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	3008737539	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2510904378:2510904378	2510904378:2510904378	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2999385999	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2169080390:2169080390	2169080390:2169080390	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2957680200	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	1970368816:1970368816	1970368816:1970368816	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2803342829	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2134648404:2134648404	2134648404:2134648404	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2969410293	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2956880802	1	present	1	6	1	1.0	0.16666666666666666	0.2857142857142857	1	1.0	0.16666666666666666	0.2857142857142857	2154641657:2154641657	2154641657:2154641657	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2949352608	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2165725784:2165725784	2165725784:2165725784	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2970422278	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2293534085:2293534085	2293534085:2293534085	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2793905192	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2113023135:2113023135	2113023135:2113023135	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2883479897	1	present	2	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2944425846	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	101803844:101803844	101803844:101803844	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2909668407	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2011330112:2011330112	2011330112:2011330112	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2913898248	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2944793760	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2039881907:2039881907	2039881907:2039881907	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2969218722	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2954314661	1	present	1	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2997214899	1	present	2	3	1	0.5	0.3333333333333333	0.4	1	0.5	0.3333333333333333	0.4	2541308742:2541308742	2541308742:2541308742	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	3003318685	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2133056414:2133056414	2133056414:2133056414	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2940725132	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	2725101609:2725101609	2725101609:2725101609	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2940927814	1	present	2	4	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2914288063	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2946180647	1	present	1	5	1	1.0	0.2	0.33333333333333337	1	1.0	0.2	0.33333333333333337	2991592445:2991592445	2991592445:2991592445	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2884074968	1	present	1	3	1	1.0	0.3333333333333333	0.5	1	1.0	0.3333333333333333	0.5	1449578532:1449578532	1449578532:1449578532	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2986185785	1	present	1	3	0	0.0	0.0	0.0	0	0.0	0.0	0.0			0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2972447013	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2796507479:2796507479	2796507479:2796507479	0		0	
+DBLP	global_profile-predictions.jsonl	global_profile	natural_team	1.5	2806425539	1	present	1	4	1	1.0	0.25	0.4	1	1.0	0.25	0.4	2584626185:2584626185	2584626185:2584626185	0		0	

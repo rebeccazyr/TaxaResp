@@ -1,0 +1,35 @@
+{
+  "dataset": "dblp",
+  "checkpoint_dir": "outputs/stage1_training/dblp_grounded_ancestor_owned_gpt5mini_text_embedding3small_v7_global_b128_train3000_seed13_ablation_shared_whole_task_role/checkpoints",
+  "out_dir": "outputs/representation_ablations/shared_whole_task_role/stage1_validation_selection",
+  "sample_jsonl": "outputs/role_training_splits_author_count3_jsd_l0_ge0p03186_highconf2/test_500.jsonl",
+  "candidate_pool_sample_jsonl": "outputs/role_training_splits_author_count3_jsd_l0_ge0p03186_highconf2/test_500.jsonl",
+  "role_descriptions_jsonl": "outputs/dblp_role_descriptions_gpt5mini_shared_whole_task_role/validation_2018_500/stage1_task_node_role_descriptions.jsonl",
+  "role_ids_tsv": "outputs/dblp_role_descriptions_gpt5mini_shared_whole_task_role/validation_2018_500/role_description_embedding_ids.tsv",
+  "role_embeddings": "outputs/dblp_role_descriptions_gpt5mini_shared_whole_task_role/validation_2018_500/role_description_embeddings.npy",
+  "history_author_papers_tsv": "outputs/role_training_splits_author_count3_jsd_l0_ge0p03186_highconf2/test_history_paper_embeddings_inputs/author_history_papers.tsv",
+  "history_ids_tsv": "outputs/role_training_splits_author_count3_jsd_l0_ge0p03186_highconf2/test_history_paper_embeddings_inputs/history_paper_embedding_ids.tsv",
+  "history_embeddings": "outputs/role_training_splits_author_count3_jsd_l0_ge0p03186_highconf2/test_history_paper_embeddings_inputs/history_paper_embeddings.npy",
+  "history_paper_node_weights_tsv": "outputs/role_training_splits_author_count3_jsd_l0_ge0p03186_highconf2/test_history_paper_embeddings_inputs/history_paper_fos_weights.tsv",
+  "fos_map_tsv": "../data/dblp/FieldsOfStudy.txt",
+  "resolver_source": "../data/dblp/13.FieldOfStudyChildren.nt",
+  "m_grid": [
+    1,
+    3,
+    5,
+    10,
+    20,
+    50
+  ],
+  "expert_profile_mode": "node_conditioned",
+  "selection_m_grid": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "device": "cuda",
+  "max_papers": 0,
+  "evaluated_tasks": 500,
+  "candidate_experts": 1888
+}

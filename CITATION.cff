@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software or artifact, please cite the TaxaResp paper."
+title: "TaxaResp: Structured Team Formation via Weakly-Supervised Responsibility Discovery"
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Yirui
+  - family-names: Tang
+    given-names: Yixuan
+  - family-names: Feng
+    given-names: Hang
+  - family-names: Tung
+    given-names: Anthony Kum Hoe
+date-released: 2026-12-04
+preferred-citation:
+  type: article
+  title: "Who Does What? Structured Team Formation via Weakly-Supervised Responsibility Discovery"
+  authors:
+    - family-names: Zhang
+      given-names: Yirui
+    - family-names: Tang
+      given-names: Yixuan
+    - family-names: Feng
+      given-names: Hang
+    - family-names: Tung
+      given-names: Anthony Kum Hoe
+  year: 2027
+

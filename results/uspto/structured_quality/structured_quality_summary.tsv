@@ -1,0 +1,2 @@
+dataset	method	tasks	assignment_source	functional_coverage	owner_fit	expertise_diversity	responsibility_compactness	load_cv	load_imbalance
+uspto	TaxaResp (native)	500	./outputs/stage2_training/uspto_grounded_gpt5mini_openai1536_hierarchy_student_seed13_formal_test_2019_fixed_threshold0p70_topm20_maxweighted	0.6980919370688926	0.5539073100404008	0.26078815749232137	0.9374502135250556	0.8925971710453415	0.5176522123036991

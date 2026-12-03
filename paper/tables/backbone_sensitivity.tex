@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\caption{Backbone sensitivity on DBLP.}
+\label{tab:backbone-sensitivity}
+\small
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{ccccccccc}
+\toprule
+\textbf{Role LLM} & \textbf{Encoder}
+& \makecell[c]{\textbf{ExactF1} $\uparrow$}
+& \makecell[c]{\textbf{CiteGraph Soft F1} $\uparrow$}
+& \makecell[c]{\textbf{FuncCov} $\uparrow$}
+& \makecell[c]{O\textbf{wnerFit} $\uparrow$}
+& \makecell[c]{\textbf{Expertise Div}}
+& \makecell[c]{\textbf{RespConn} $\uparrow$}
+& \makecell[c]{\textbf{Load Imbalance} $\downarrow$} \\
+
+\midrule
+
+GPT-5-mini & TE3S & 41.2 & 47.2 & 67.7 & 44.4 & 21.2 & 100.0 & 46.6 \\
+GPT-OSS-20B & TE3S & 39.6 & 47.1 & 73.0 & 46.2 & 23.7 & 100.0 & 42.5 \\
+GPT-5-mini & mE5 & 39.4 & 46.8 & 64.7 & 36.1 & 26.1 & 100.0 & 43.4 \\
+GPT-OSS-20B & mE5 & 37.0 & 44.8 & 65.9 & 36.3 & 25.5 & 100.0 & 41.6 \\
+
+\bottomrule
+\end{tabular}
+\end{table*}

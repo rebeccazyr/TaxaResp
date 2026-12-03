@@ -1,0 +1,33 @@
+{
+  "selection_split": "external_2018_dev_500",
+  "selection_scope": "one global threshold selected on the external dev curve for one trained model",
+  "selection_metric": "macro_f1_dedup",
+  "best_threshold": 0.64,
+  "best_mean_metrics": {
+    "threshold": 0.64,
+    "models": 1,
+    "macro_precision_dedup": 0.374640404040404,
+    "macro_recall_dedup": 0.41511349206349213,
+    "macro_f1_dedup": 0.36251330336330334,
+    "micro_precision_dedup": 0.3347584437793929,
+    "micro_recall_dedup": 0.4034003091190108,
+    "micro_f1_dedup": 0.36588785046728967,
+    "avg_pred_region_count": 4.678,
+    "avg_gold_team_size": 3.882,
+    "macro_precision_at_2": 0.458,
+    "macro_recall_at_2": 0.24563968253968252,
+    "macro_f1_at_2": 0.31574155844155843,
+    "macro_precision_at_5": 0.2952,
+    "macro_recall_at_5": 0.39323968253968256,
+    "macro_f1_at_5": 0.3321704517704518,
+    "macro_precision_at_10": 0.15660000000000002,
+    "macro_recall_at_10": 0.41511349206349213,
+    "macro_f1_at_10": 0.22442153195961242,
+    "papers_with_fewer_than_2_predictions": 31.0,
+    "papers_with_fewer_than_5_predictions": 261.0,
+    "papers_with_fewer_than_10_predictions": 478.0
+  },
+  "models": [
+    "local_edge"
+  ]
+}

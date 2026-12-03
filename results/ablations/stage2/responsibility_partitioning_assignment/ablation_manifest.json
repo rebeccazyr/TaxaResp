@@ -1,0 +1,28 @@
+{
+  "stage": "Responsibility partitioning and assignment",
+  "stage_markers": {
+    "Role": true,
+    "Align": true,
+    "Struct": false
+  },
+  "seeds": [
+    13
+  ],
+  "variants": {
+    "local_teacher": {
+      "regenerate_teacher_labels": true,
+      "retrain_boundary_student": "hybrid_tree_clean",
+      "test_owner_decoder": "hungarian"
+    },
+    "local_edge": {
+      "regenerate_teacher_labels": false,
+      "retrain_boundary_student": "edge_mlp_clean",
+      "test_owner_decoder": "hungarian"
+    },
+    "independent_owner": {
+      "regenerate_teacher_labels": false,
+      "retrain_boundary_student": false,
+      "test_owner_decoder": "independent_argmax_then_merge_by_owner"
+    }
+  }
+}

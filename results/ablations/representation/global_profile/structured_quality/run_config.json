@@ -1,0 +1,70 @@
+{
+  "metric_protocol": {
+    "task_nodes": "all non-root nodes",
+    "history_node_link_mode": "minimal_tree",
+    "history_node_weight_mode": "max_weighted",
+    "authority": "log1p historical node evidence divided by the maximum log1p evidence over the formal candidate pool at that node",
+    "macro_averaging": "compute each metric per task, then average over 500 tasks",
+    "empty_roster_policy": "all five metrics are zero",
+    "zero_load_members": "retained in RespComp and LoadImb",
+    "load_imbalance": "population load CV divided by sqrt(team_size - 1); defined as zero for a single-member team",
+    "load_cv": "population coefficient of variation over node-weight loads of the deduplicated predicted roster",
+    "rarest_skill_bridge": "within-task character TF-IDF (2-5 grams), task node to required skill, then inherit the method-native skill provider"
+  },
+  "summaries": [
+    {
+      "dataset": "dblp",
+      "method": "global_profile",
+      "tasks": 500,
+      "assignment_source": "outputs/representation_ablations/global_profile/formal_test_2019_topm20",
+      "functional_coverage": 0.27426194517655156,
+      "owner_fit": 0.2607094943004078,
+      "expertise_diversity": 0.023373929805573092,
+      "responsibility_compactness": 0.8923760889668967,
+      "load_cv": 0.11205570636891932,
+      "load_imbalance": 0.1093714017899009
+    }
+  ],
+  "audits": {
+    "dblp:authority": {
+      "dataset": "dblp",
+      "node_link_mode": "minimal_tree",
+      "node_weight_mode": "max_weighted",
+      "candidate_experts_with_history": 1898,
+      "needed_task_node_ids": 2016,
+      "task_node_ids_with_nonzero_authority": 1989,
+      "task_node_ids_without_authority": [
+        "106489548",
+        "128160136",
+        "13851312",
+        "146847952",
+        "152903727",
+        "168042013",
+        "189135316",
+        "193257486",
+        "195665075",
+        "2058263",
+        "2776817677",
+        "2776834902",
+        "2777861868",
+        "2777959947",
+        "2778378232",
+        "2778834244",
+        "2779767709",
+        "2780438764",
+        "2780544925",
+        "2780715276",
+        "2780903623",
+        "2781274302",
+        "47318914",
+        "67677051",
+        "97044346",
+        "slug::fos::energy_source",
+        "slug::fos::musical_instrument"
+      ]
+    },
+    "dblp:global_profile:assignment": {
+      "source_directory": "outputs/representation_ablations/global_profile/formal_test_2019_topm20"
+    }
+  }
+}

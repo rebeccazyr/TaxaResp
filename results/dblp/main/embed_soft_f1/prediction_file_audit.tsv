@@ -1,0 +1,2 @@
+prediction_file	dataset	source_rows	source_unique_tasks	canonical_tasks	missing_canonical_tasks	unknown_source_tasks	ground_truth_mismatches	variants
+outputs/stage2_training/hybrid_tree_clean_seed13_v6_epoch3_projected_assignment_official_topm20_table_metrics/native_size_predictions.jsonl	DBLP	500	500	500	0	0	0	1

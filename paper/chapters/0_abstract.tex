@@ -1,0 +1,26 @@
+\begin{abstract}
+Expert team formation seeks to assemble teams of complementary experts
+for complex scientific, engineering, and industrial R\&D tasks. Yet a
+roster is not a team plan. An executable plan must also specify an
+explicit responsibility structure and a mapping from subtasks to experts.
+Most existing methods stop at roster prediction, leaving both
+decisions unresolved. Evaluation further over-relies on recovery of a
+single historical roster, penalizing capable alternatives and ignoring
+internal organization. We formulate \emph{responsibility-structured team
+formation}, which jointly predicts a team and a hierarchical allocation
+of task responsibilities to its members. We instantiate this formulation
+with \textsc{TaxaResp}. It uses a shared taxonomy to turn flat task
+concepts into a task hierarchy. From team-level rosters alone, it learns
+node--expert compatibility and couples the discovery of connected
+responsibility regions with assignment to distinct experts. We further
+introduce an evaluation protocol that uses semantic- and citation-based
+soft matching to credit capable alternatives to recorded members, while
+assessing functional adequacy and organizational coherence. On temporally
+split DBLP and USPTO benchmarks, \textsc{TaxaResp} improves native-size
+exact F1 over the strongest baselines by 6.2 and 6.0 points, with
+soft-matching gains of 10.0--26.7 points. Beyond roster recovery, it
+improves owner fitness by 4.5 points on USPTO and achieves 100\%
+Responsibility Connectivity on both datasets. \textsc{TaxaResp} thus moves expert team
+formation from predicting a roster to producing an executable division of
+labor.
+\end{abstract}

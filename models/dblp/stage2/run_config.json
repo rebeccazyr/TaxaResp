@@ -1,0 +1,36 @@
+{
+  "paths": {
+    "role_descriptions_jsonl": "outputs/dblp_role_descriptions_gpt5mini_grounded_ancestor_owned/train_5000/stage1_task_node_role_descriptions.jsonl",
+    "role_ids_tsv": "outputs/dblp_role_descriptions_gpt5mini_grounded_ancestor_owned/train_5000/role_description_embedding_ids.tsv",
+    "role_embeddings_npy": "outputs/dblp_role_descriptions_gpt5mini_grounded_ancestor_owned/train_5000/role_description_embeddings.npy",
+    "edge_labels_tsv": "outputs/oracle_cut_selected_stage1_grounded_gpt5mini_openai1536/dblp/train_3000/exhaustive_mean_all/edge_labels.tsv"
+  },
+  "dev_paths": null,
+  "config": {
+    "model_type": "hybrid_tree_clean",
+    "hidden_dim": 256,
+    "tree_passes": 2,
+    "dropout": 0.1,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 128,
+    "epochs": 10,
+    "dev_frac": 0.15,
+    "seed": 13,
+    "device": "mps",
+    "max_edges": 0,
+    "threshold": 0.5,
+    "eval_train_each_epoch": false,
+    "count_loss_weight": 0.0
+  },
+  "input_dim": 1536,
+  "scalar_dim": 9,
+  "examples": 39213,
+  "train_edges": 33297,
+  "dev_edges": 5916,
+  "train_papers": 2538,
+  "dev_papers": 448,
+  "explicit_dev_split": false,
+  "train_batches_are_trees": true,
+  "pos_weight": 3.5543701272055808
+}

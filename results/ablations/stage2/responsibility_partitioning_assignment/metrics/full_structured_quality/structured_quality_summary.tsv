@@ -1,0 +1,2 @@
+dataset	method	tasks	assignment_source	functional_coverage	owner_fit	expertise_diversity	responsibility_compactness	load_cv	load_imbalance
+dblp	seed13_full	500	outputs/stage2_training/dblp_grounded_gpt5mini_openai1536_hierarchy_student_seed13_test2019_xi070_topm20_maxweighted	0.5830588759891872	0.40657487720494134	0.1862995512074665	0.9625481495533245	1.0054637540740763	0.6253925910667514

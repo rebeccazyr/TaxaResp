@@ -1,0 +1,512 @@
+\FloatBarrier
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/method_overview.pdf}
+    \caption{Overview of \textsc{TaxaResp}. A task and its weighted
+    direct concepts are grounded in a taxonomy to construct a task
+    tree. The first stage moves from concepts to roles by generating
+    task-specific node descriptions and time-filtered,
+    node-conditioned expert profiles. The second moves from
+    participation to ownership by aligning these representations from
+    author sets using multiple-instance positives and uniformly
+    sampled non-authors with citation-aware positive-unlabeled
+    weights. The third moves from local fit to team organization: an
+    assignment-aware teacher derives boundary pseudo-labels from
+    training rosters; at test time, predicted cuts form connected
+    regions that are matched one-to-one to experts and determine team
+    size without an oracle.}
+    \Description{A four-panel overview of TaxaResp: taxonomy-grounded
+    task-tree construction; task-conditioned role and expert
+    representations; weak alignment from author participation to
+    node-level ownership evidence; and responsibility partitioning
+    followed by one-to-one expert assignment.}
+    \label{fig:SPARROW_overview}
+\end{figure*}
+\section{Problem Formulation}
+
+Conventional expert team formation predicts \emph{who} should work on a
+task. We study \emph{structured expert team formation}, which must
+additionally decide the division of labor: which coherent part of the
+task each selected expert is responsible for.
+
+\paragraph{Input.}
+A global concept taxonomy $\mathcal{G} = (\mathcal{C}, \mathcal{L})$ is
+shared across tasks, where $\mathcal{C}$ is the concept set and
+$\mathcal{L} \subseteq \mathcal{C} \times \mathcal{C}$ is the set of
+parent--child links. A task $P$ from year $t_P$ is described by
+its text $x_P$ and its \emph{direct concepts}
+$\mathcal{D}_P \subseteq \mathcal{C}$: the concepts annotated directly
+on $P$, each $c \in \mathcal{D}_P$ with weight
+$w_{P,c} \in (0,1]$. Expanding
+$\mathcal{D}_P$ with its \emph{ancestor concepts} in $\mathcal{G}$
+and rooting the result at a virtual node $\rho_P$ yields
+the \emph{task tree} $\mathcal{T}_P$ over
+nodes $\mathcal{V}_P$, with node weights propagated from the
+direct-concept weights; Section~\ref{sec:taxonomy} details the
+construction. Teams are drawn from an
+expert pool $\mathcal{E}$; each expert $e \in \mathcal{E}$ has a publication history
+$\mathcal{H}_e^{<t_P}$ of papers published before $t_P$, and each
+paper $d \in \mathcal{H}_e^{<t_P}$ is described, like a task, by its
+text $x_d$ and weighted direct concepts, likewise expanded through
+$\mathcal{G}$.
+
+\paragraph{Output.}
+A prediction partitions the task tree $\mathcal{T}_P$ into $K_P$
+responsibility regions, where $K_P$ itself is predicted. The $k$-th
+region $\mathcal{R}_{P,k}$ is a connected subgraph of $\mathcal{T}_P$,
+so that a responsibility is a coherent area rather than scattered
+fragments; we identify a region with its node set when no confusion
+arises. Each region is assigned to a distinct expert via
+an injective map $\pi_P : \{1, \dots, K_P\} \to \mathcal{E}$:
+\begin{equation}
+\mathcal{Y}_P
+=
+\bigl\{ \bigl(\mathcal{R}_{P,k},\, \pi_P(k)\bigr) \bigr\}_{k=1}^{K_P}.
+\label{eq:output}
+\end{equation}
+Discarding the regions collapses $\mathcal{Y}_P$ to the flat team
+$\{\pi_P(k)\}_{k=1}^{K_P} \subseteq \mathcal{E}$, the output of
+conventional team formation, so structured predictions remain
+directly comparable to those of conventional methods.
+
+\paragraph{Supervision.}
+Training tasks reveal only the observed author set
+$\mathcal{A}_P \subseteq \mathcal{E}$; node-level responsibilities are
+never observed, so the structure in Eq.~\eqref{eq:output} must be
+learned from team-level supervision alone. In addition, citations
+among the papers, aggregated into expert-to-expert weights, provide
+an auxiliary training-only signal that shapes the objective
+(Section~\ref{subsec:role-alignment}).
+
+In summary, given $\mathcal{G}$, $\mathcal{E}$ with histories
+$\{\mathcal{H}_e^{<t_P}\}_{e \in \mathcal{E}}$, and a task
+$(x_P, \mathcal{D}_P, t_P)$, the problem is to predict the structured
+team $\mathcal{Y}_P$ in Eq.~\eqref{eq:output}.
+
+
+\section{Methodology}
+
+\subsection{Overview}
+
+The central difficulty of structured expert team formation is that the
+output in Eq.~\eqref{eq:output} is doubly latent: who is responsible
+for which node and where responsibility boundaries lie are never
+observed. Training reveals only the flat author set; its cardinality
+constrains the structured teacher, but supplies neither ownership nor
+boundary labels. Our framework, illustrated in
+Figure~\ref{fig:SPARROW_overview}, resolves this in three stages that
+progressively refine team-level supervision into structured
+predictions.
+
+\emph{(i) Task tree and role construction}
+(Section~\ref{sec:taxonomy}) deterministically expands the annotated
+concepts of a task through the taxonomy into a rooted task tree, and
+turns each node into a task-specific role: an LLM-generated role
+description embedded by a frozen encoder, paired with node-conditioned
+expert profiles built from taxonomy-linked publication histories. This
+stage involves no learning and no team information.
+
+\emph{(ii) Weakly supervised role alignment}
+(Section~\ref{subsec:role-alignment}) learns node--expert
+compatibility from author sets alone. Treating each team as a positive
+bag with a latent responsible author per node, it trains a single
+lightweight projection with a multiple-instance contrastive objective,
+using citation proximity to reweight negatives so that plausible but
+unobserved experts are not suppressed. The learned scores also yield a
+per-node candidate pool for the final stage.
+
+\emph{(iii) Responsibility partitioning and assignment}
+(Section~\ref{subsec:partition-assignment}) recovers the structure. An
+exact assignment-aware teacher converts the observed real-world author set
+of each training task into an optimal partition of its task tree,
+providing edge-level cut pseudo-labels; a cut predictor over the edges
+of the task tree, trained on these pseudo-labels, then predicts cuts
+at test time, determining the number of regions without knowing the
+team size, and a bipartite matching over the retrieved candidates
+assigns each region a distinct owner, producing the structured output
+of Eq.~\eqref{eq:output}.
+
+\subsection{Task Tree and Role Construction}
+\label{sec:taxonomy}
+
+\paragraph{Task tree construction.}
+Let $\operatorname{Path}(c)$ denote the ancestor path of concept $c$
+in $\mathcal{G}$, including $c$ itself. The task tree $\mathcal{T}_P$
+expands $\mathcal{D}_P$ along ancestor paths: it retains
+$\operatorname{Path}(c)$ for every $c \in \mathcal{D}_P$, with
+overlapping paths merged; retained concepts outside $\mathcal{D}_P$
+become \emph{connector concepts}, and every retained concept without a
+retained parent attaches to $\rho_P$. A direct concept keeps its
+annotated weight $w_{P,c}$; a connector concept inherits the maximum
+annotated weight among its direct-concept descendants in
+$\mathcal{T}_P$. We write $w_{P,u}$ for the resulting weight of node
+$u$, with $w_{P,\rho_P} = 0$. The same expansion and weight propagation apply
+verbatim to each paper's direct concepts. The construction is
+deterministic and uses no team information.
+
+\paragraph{Task-specific role generation.}
+A node of $\mathcal{T}_P$ carries only a concept name, yet the same
+concept demands different expertise in different tasks; matching
+experts to nodes therefore requires a description of each node that
+reflects the task at hand. Conditioned on the task text $x_P$ and
+the tree $\mathcal{T}_P$, an LLM generates a role description $r_u$
+for every node $u$.
+A frozen text encoder maps roles and papers into a shared space,
+$\mathbf{q}_u = \operatorname{norm}(\operatorname{Enc}(r_u))$ and
+$\mathbf{h}_d = \operatorname{norm}(\operatorname{Enc}(x_d))$, where
+$\operatorname{norm}$ denotes $\ell_2$-normalization; all embeddings
+are cached.
+
+\paragraph{Node-conditioned expert profiles.}
+For each node $u \in \mathcal{V}_P$, $w_{d,u}$ is the propagated
+weight that paper $d$'s expansion assigns to $u$, and $0$ when the
+expansion does not reach $u$.
+The \emph{valid experts} at $u$,
+$\mathcal{E}_{P,u} = \{e \in \mathcal{E} :
+\sum_{d \in \mathcal{H}_e^{<t_P}} w_{d,u} > 0\}$, are those with at
+least one paper reaching $u$. Expert $e$'s profile at $u$ is the
+weighted mean of the papers reaching $u$,
+\begin{equation}
+\mathbf{z}_{e,u}
+=
+\operatorname{norm}\!\Biggl(
+\frac{\sum_{d \in \mathcal{H}_e^{<t_P}} w_{d,u}\, \mathbf{h}_d}
+     {\sum_{d \in \mathcal{H}_e^{<t_P}} w_{d,u}}
+\Biggr)
+\quad \text{if } e \in \mathcal{E}_{P,u},
+\label{eq:profile}
+\end{equation}
+so the same expert is represented differently at different
+nodes. Since $\rho_P$ is not a taxonomy concept, the root profile
+$\mathbf{z}_{e,\rho_P}$ is the normalized unweighted mean over
+$\mathcal{H}_e^{<t_P}$, and $\mathcal{E}_{P,\rho_P}$ contains the
+experts with nonempty histories.
+
+
+\subsection{Weakly Supervised Role Alignment}
+\label{subsec:role-alignment}
+
+Role embeddings encode LLM-generated descriptions while expert
+profiles aggregate paper embeddings, so despite the shared encoder
+their raw similarity is miscalibrated; the only supervision for
+correcting it is weak, as author sets reveal who participated but
+not who was responsible for which node. We therefore treat each
+author set as a positive bag and learn the alignment with the
+per-node responsible author latent.
+
+\paragraph{Role-side adaptation.}
+Everything constructed in Section~\ref{sec:taxonomy} remains frozen;
+we train only a role-side linear map
+$\mathbf{W}\in\mathbb{R}^{D\times D}$, initialized to the identity,
+where $D$ is the embedding dimension. For $e \in \mathcal{E}_{P,u}$,
+the compatibility score is
+$s_{P,u,e}=\operatorname{norm}(\mathbf{W}\mathbf{q}_{P,u})^\top
+\mathbf{z}_{P,e,u}$.
+
+\paragraph{Multiple-instance positives.}
+At node $u$, the valid observed authors are
+$\mathcal{A}_{P,u}^{+}=\mathcal{A}_P\cap\mathcal{E}_{P,u}$.
+Since the responsible author is unobserved \cite{dietterich1997multiple,ilse2018attention}, we aggregate the bag into a single node-level positive
+score,
+\begin{equation}
+S_{P,u}^{+}
+=
+\tau_{\mathrm{m}}
+\log\sum_{e\in\mathcal{A}_{P,u}^{+}}
+\exp\bigl(s_{P,u,e}/\tau_{\mathrm{m}}\bigr).
+\label{eq:mil-positive}
+\end{equation}
+This smooth maximum lets different nodes be explained by different
+team members and approaches the best-matching author's score as
+$\tau_{\mathrm{m}}\to 0$.
+
+\paragraph{Uniform PU negatives.}
+In every epoch, we form for each task a fresh negative sample
+$\mathcal{N}_P$: $B$ experts drawn uniformly without replacement
+from $\mathcal{E}\setminus\mathcal{A}_P$. For
+node $u$, only sampled experts valid at $u$ contribute:
+$\mathcal{N}_{P,u}=\mathcal{N}_P\cap\mathcal{E}_{P,u}$.
+Because a non-author is unlabeled rather than necessarily irrelevant
+\cite{elkan2008learning,bekker2020learning},
+we use citation proximity as a proxy for its false-negative risk.
+Let $g_{e,e'}^{<t_P}$ be the symmetric weight aggregating all
+citations between papers of $e$ and papers of $e'$ before $t_P$.
+We define the degree-normalized team proximity
+\begin{equation}
+\gamma_P(e)
+=
+\log\Biggl(
+1 +
+\frac{\sum_{a \in \mathcal{A}_P} g_{e,a}^{<t_P}}
+     {\sum_{v \in \mathcal{E}} g_{e,v}^{<t_P}}
+\Biggr),
+\label{eq:citation-proximity}
+\end{equation}
+a larger value indicating a likelier false negative; we set
+$\gamma_P(e)=0$ for a zero-degree expert. Each sampled negative
+receives a continuous reliability weight
+\begin{equation}
+\omega_P(e)
+=
+\omega_{\mathrm{near}}
++
+\frac{\omega_{\mathrm{far}}-\omega_{\mathrm{near}}}
+{1+\exp\!\left[\beta\left(\gamma_P(e)/\delta-b\right)\right]},
+\label{eq:pu-reliability}
+\end{equation}
+where $0<\omega_{\mathrm{near}}<\omega_{\mathrm{far}}$, and $\beta$ and $b$
+control the slope and center. We set the scale $\delta$ once from the
+75th percentile of strictly positive $\gamma_P(e)$ values over
+non-author training pairs. Thus citation-distant experts retain nearly
+full negative weight, whereas experts close to the observed team are
+smoothly downweighted. The weighted negatives then aggregate into a
+node-level negative score,
+\begin{equation}
+S_{P,u}^{-}
+=
+\tau
+\log\sum_{e\in\mathcal{N}_{P,u}}
+\omega_P(e)
+\exp\bigl(s_{P,u,e}/\tau\bigr),
+\label{eq:pu-negative}
+\end{equation}
+where $\tau$ is the contrastive temperature.
+
+\paragraph{Objective.}
+Let $\Omega=\{(P,u):\mathcal{A}_{P,u}^{+}\neq\varnothing\}$ be the
+set of usable task--node pairs, including those at the virtual root.
+Each usable pair is penalized by how far the negative score rises
+toward the positive one, and the objective averages these penalties:
+\begin{equation}
+\begin{aligned}
+\ell_{P,u}
+&=
+\operatorname{softplus}\!\bigl(
+(S_{P,u}^{-} - S_{P,u}^{+})/\tau
+\bigr),\\
+\mathcal{L}_{\mathrm{align}}
+&=
+\frac{1}{|\Omega|}
+\sum_{(P,u)\in\Omega}\ell_{P,u}
++
+\lambda_{\mathrm{id}}
+\frac{\|\mathbf{W}-\mathbf{I}\|_F^2}{D^2},
+\end{aligned}
+\label{eq:stage1-objective}
+\end{equation}
+where $\operatorname{softplus}(x) = \log(1+e^{x})$. The identity
+regularizer limits distortion of the pretrained embedding geometry.
+
+\paragraph{Candidate retrieval.}
+At inference, for every node (including $\rho_P$) we retrieve the
+top-$M$ valid experts
+$\mathcal{M}_{P,u}$ ranked by $s_{P,u,e}$; their union
+$\mathcal{M}_P = \bigcup_u \mathcal{M}_{P,u}$ is passed to the
+partitioning stage.
+
+
+\subsection{Responsibility Partitioning and Assignment}
+\label{subsec:partition-assignment}
+
+Role alignment identifies experts for individual roles, but not how
+those roles should be grouped into coherent responsibilities.
+Because training data provide author sets but no boundary
+annotations, we introduce \emph{assignment distillation} \cite{hinton2015distilling}: a
+structured teacher jointly partitions each training task tree and
+aligns its regions with the observed authors, yielding globally
+consistent edge-cut pseudo-labels. A hierarchy-aware student learns
+to predict these boundaries directly. At inference, the predicted
+cuts induce a variable number of connected regions, and
+maximum-weight bipartite matching assigns each region a distinct
+retrieved expert, without access to the author set or team size.
+
+\paragraph{Assignment-aware structured teacher.}
+Let $\mathfrak{C}_K(\mathcal{T}_P)$ denote the set of partitions
+obtained by cutting $K-1$ edges of $\mathcal{T}_P$, yielding $K$
+nonempty connected regions. For a region $\mathcal{R}$ and an
+observed author $a$, let
+$\mathcal{R}_a = \{u \in \mathcal{R} : a \in \mathcal{E}_{P,u}\}$
+be the set of nodes at which $a$ is valid. We measure how well
+$a$ can own the region by the coverage-normalized score
+$S_P^{\mathrm{teach}}(\mathcal{R},a)
+= |\mathcal{R}|^{-1} \sum_{u\in\mathcal{R}_a} s_{P,u,a}$,
+set to $-\infty$ when $\mathcal{R}_a = \varnothing$; normalizing by
+the full region size makes the score coverage-aware, so an author
+cannot claim a large region on the strength of a single well-matched
+node. For a training task, the teacher partitions the tree
+into exactly $|\mathcal{A}_P|$ regions and assigns every observed
+author once:
+\begin{equation}
+(\mathcal{C}_P^*,\pi_P^*)
+=
+\arg\max_{\substack{
+    \mathcal{C}\in\mathfrak{C}_{|\mathcal{A}_P|}(\mathcal{T}_P),\\
+    \pi:\mathcal{C}\leftrightarrow\mathcal{A}_P}}
+\sum_{\mathcal{R}\in\mathcal{C}}
+S_P^{\mathrm{teach}}(\mathcal{R},\pi(\mathcal{R})),
+\label{eq:structured-teacher}
+\end{equation}
+where $\leftrightarrow$ denotes a bijection. The teacher thus assumes
+no node-level ground truth: it selects the boundaries under which the
+observed team admits the most coherent division of labor according to
+the learned compatibility function.
+
+We solve Eq.~\eqref{eq:structured-teacher} exactly: since task trees
+and teams are small, we enumerate all
+$\binom{|\mathcal{V}_P|-1}{|\mathcal{A}_P|-1}$ cut sets and, for
+each resulting partition, obtain the best author bijection with the
+Hungarian algorithm \cite{kuhn1955hungarian}. An equivalent open-region tree dynamic program
+that avoids explicit enumeration and scales to larger trees is
+deferred to the appendix. The resulting edge pseudo-labels
+are
+$y_{uv}^* = \mathbb{I}[(u,v)\in \operatorname{Cut}(\mathcal{C}_P^*)]$,
+where $\operatorname{Cut}(\mathcal{C})$ is the set of edges whose
+endpoints lie in different regions of $\mathcal{C}$. This structured
+optimization is performed only for training tasks.
+
+\paragraph{Hierarchy-aware boundary student.}
+The student predicts, from a compact node representation, whether
+each parent--child edge is a responsibility boundary. Each node $u$
+is represented by
+$\mathbf{a}_{P,u} = [\mathbf{q}_{P,u};\, \log(1+w_{P,u});\,
+\mathbf{t}_{P,u}]$,
+where $\mathbf{t}_{P,u}$ is a three-way one-hot indicator for virtual
+root, direct concept, or connector concept: the role embedding
+carries task-specific semantics, and the two structural attributes
+encode the node's importance and type.
+
+To contextualize a node by the complete task tree, we initialize
+$\mathbf{n}_{u}^{(0)}=f_{\mathrm{in}}(\mathbf{a}_{P,u})$ and
+alternate full-tree gated sweeps: a bottom-up pass updates nodes in
+post-order and a top-down pass in pre-order,
+\begin{equation}
+\begin{aligned}
+\widetilde{\mathbf{n}}_{u}
+&=
+\operatorname{GRU}_{\uparrow}\!\bigl(
+\operatorname{mean}_{v\in\operatorname{ch}(u)}
+\mathbf{W}_{\uparrow}\widetilde{\mathbf{n}}_{v},\;
+\mathbf{n}_{u}
+\bigr),\\
+\mathbf{n}'_{v}
+&=
+\operatorname{GRU}_{\downarrow}\!\bigl(
+\mathbf{W}_{\downarrow}\mathbf{n}'_{u},\;
+\widetilde{\mathbf{n}}_{v}
+\bigr),
+\end{aligned}
+\label{eq:bidirectional-tree-context}
+\end{equation}
+where leaves retain their state in the bottom-up pass and the root
+starts the top-down pass with
+$\mathbf{n}'_{\rho_P}=\widetilde{\mathbf{n}}_{\rho_P}$. Since every
+node is updated after its children (respectively its parent), a
+single sweep already propagates information across the full depth in
+both directions, so the number of sweeps controls refinement rather
+than propagation radius. A small fixed number $L$ of such sweeps,
+each followed by layer normalization, produces the contextual states
+$\mathbf{n}_{P,u}$. All $f_{\ast}$ in this stage are lightweight
+MLPs.
+
+For an edge $(u,v)$, with the relation operator
+$\phi(\mathbf{x},\mathbf{y}) =
+[\mathbf{x};\mathbf{y};|\mathbf{x}-\mathbf{y}|]$,
+we encode a local relation and its tree-contextual counterpart,
+\begin{equation}
+\mathbf{r}^{\mathrm{loc}}_{uv}
+=f_{\mathrm{loc}}(\phi(\mathbf{a}_{P,u},\mathbf{a}_{P,v})),
+\qquad
+\mathbf{r}^{\mathrm{ctx}}_{uv}
+=f_{\mathrm{ctx}}(\phi(\mathbf{n}_{P,u},\mathbf{n}_{P,v})),
+\label{eq:local-context-relations}
+\end{equation}
+and fuse them with a learned residual gate:
+\begin{align}
+\mathbf{g}_{uv}
+&=\sigma\!\left(
+\mathbf{W}_{g}[\mathbf{r}^{\mathrm{loc}}_{uv};
+\mathbf{r}^{\mathrm{ctx}}_{uv}]+\mathbf{b}_{g}
+\right),
+&
+\mathbf{r}_{uv}
+&=\mathbf{r}^{\mathrm{loc}}_{uv}
++\mathbf{g}_{uv}\odot\mathbf{r}^{\mathrm{ctx}}_{uv},
+\nonumber\\
+p_{uv}
+&=\sigma\!\left(f_{\mathrm{out}}(\mathbf{r}_{uv})\right).
+\label{eq:cut-probability}
+\end{align}
+The residual path preserves the local boundary signal, while the
+gate admits tree context only where it helps.
+
+\paragraph{Boundary distillation objective.}
+Because uncut edges outnumber cut edges, the student is trained with
+a class-balanced binary cross-entropy over complete task trees. Let
+$\mathcal{B}_{\mathrm{tr}}$ collect the edges of all training trees:
+\begin{equation}
+\mathcal{L}_{\mathrm{cut}}
+=
+-\frac{1}{|\mathcal{B}_{\mathrm{tr}}|}
+\sum_{(u,v)\in\mathcal{B}_{\mathrm{tr}}}
+\bigl[
+\alpha\, y_{uv}^*\log p_{uv}
++(1-y_{uv}^*)\log(1-p_{uv})
+\bigr],
+\label{eq:cut-distillation-loss}
+\end{equation}
+where $\alpha = N_-/N_+$ balances the classes, with $N_+$ and $N_-$
+the numbers of teacher-cut and teacher-kept edges in the training
+set. Role embeddings and the role-alignment model remain frozen;
+only the boundary student is optimized.
+
+\paragraph{Test-time inference.}
+No author set or team size is available at test time. We cut every
+edge with $p_{uv}\geq\xi$ and take the connected components of the
+remaining tree:
+\begin{equation}
+\widehat{\mathcal{C}}_P
+=
+\operatorname{CC}\!\left(
+\mathcal{T}_P\setminus
+\{(u,v):p_{uv}\geq\xi\}
+\right),
+\qquad
+\widehat K_P=|\widehat{\mathcal{C}}_P|,
+\label{eq:test-partition}
+\end{equation}
+where the single global threshold $\xi$ is selected on the
+validation set by macro variable-size F1, averaged across training
+seeds, and kept fixed for all test tasks; the predicted team size is
+thus a consequence of the learned boundaries rather than an external
+input or a team-size oracle. Regions are then assigned owners from
+the retrieved candidates $\mathcal{M}_P$ of
+Section~\ref{subsec:role-alignment}: with
+$\widetilde{s}_{P,u,e}=s_{P,u,e}$ if $e\in\mathcal{M}_{P,u}$ and $0$
+otherwise, a region's evidence for expert $e$ is
+$S_P^{\mathrm{test}}(\mathcal{R},e)
+= \sum_{u\in\mathcal{R}}\widetilde{s}_{P,u,e}$; unlike the teacher's
+size-normalized score, the sum rewards total covered evidence. The
+owners are obtained by maximum-weight bipartite matching,
+\begin{equation}
+\widehat{\pi}_P
+=
+\arg\max_{\pi:\widehat{\mathcal{C}}_P\hookrightarrow\mathcal{M}_P}
+\sum_{\mathcal{R}\in\widehat{\mathcal{C}}_P}
+S_P^{\mathrm{test}}(\mathcal{R},\pi(\mathcal{R})),
+\label{eq:test-hungarian}
+\end{equation}
+solved with the Hungarian algorithm \cite{kuhn1955hungarian}; injectivity prevents one highly
+ranked expert from absorbing several distinct responsibilities. The
+assigned owners, ranked by their region scores, form the predicted
+team, and the region--owner pairs constitute the structured output
+of Eq.~\eqref{eq:output}.
+
+The teacher is assignment-aware, but test-time cutting and
+assignment are deliberately decoupled: the assignment signal is
+already distilled into the edge probabilities through the teacher's
+edge labels, and feeding it back into partition
+decoding would count the same compatibility evidence twice,
+systematically favoring additional, easily assignable fragments.
+This separation retains global assignment supervision during
+learning while keeping inference efficient and letting
+$\widehat{K}_P$ follow from the task tree alone.

@@ -1,0 +1,113 @@
+{
+  "abstract_enrichment": {
+    "abstract_source": {
+      "mtime_ns": 1737991032000000000,
+      "path": "./data/raw/uspto_patentsview_2024/g_patent_abstract.tsv",
+      "size_bytes": 5998357814
+    },
+    "history_text_format": "title\\nabstract; title only when abstract is missing",
+    "missing_abstracts": 62,
+    "nonempty_abstracts": 552755,
+    "requested_unique_patent_ids": 552817,
+    "source_dataset_dir": "./outputs/uspto_role_temporal_splits"
+  },
+  "cache_db": "./cache/uspto_temporal_splits.sqlite",
+  "compatibility_aliases": {
+    "author_jsd_l0_mean": "inventor_jsd_cpc_section_mean",
+    "fos": "CPC groups with unit weights",
+    "high_conf_direct_node_count": "direct_cpc_group_count",
+    "paper_id": "patent_id",
+    "team_author_ids": "team_inventor_ids"
+  },
+  "cpc_rows_scanned": 57969447,
+  "domain": "USPTO / PatentsView",
+  "expert_disjoint": false,
+  "filter": {
+    "cpc_types": [
+      "additional",
+      "inventional"
+    ],
+    "jsd_log_base": "natural",
+    "min_direct_cpc_groups": 2,
+    "min_history_patents_per_inventor": 5,
+    "min_pairwise_mean_history_cpc_section_jsd": 0.03186,
+    "min_team_size": 3
+  },
+  "history_exports": {
+    "pre_2018": {
+      "focal_collaboration_patent_edges": 2353305,
+      "focal_collaborator_pairs": 701201,
+      "focal_inventors_with_collaborators": 17819,
+      "focal_inventors_without_collaborators": 5,
+      "history_edges": 720619,
+      "history_patent_teams": 508754,
+      "history_team_inventor_edges": 1895684,
+      "inventors": 17824,
+      "unique_history_patents": 508754
+    },
+    "pre_2019": {
+      "focal_collaboration_patent_edges": 387796,
+      "focal_collaborator_pairs": 92263,
+      "focal_inventors_with_collaborators": 1978,
+      "focal_inventors_without_collaborators": 0,
+      "history_edges": 110632,
+      "history_patent_teams": 84650,
+      "history_team_inventor_edges": 343068,
+      "inventors": 1978,
+      "unique_history_patents": 84650
+    }
+  },
+  "paper_disjoint": true,
+  "pool_counts": {
+    "all_year_tasks": {
+      "2018": 307760,
+      "2019": 354428
+    },
+    "history_qualified": {
+      "2018": 39953,
+      "2019": 46995
+    },
+    "role_qualified_working_pool": {
+      "2018": 24303,
+      "2019": 18766
+    }
+  },
+  "raw_inputs": {
+    "cpc_current_tsv": "data/raw/uspt/cpc_current.tsv",
+    "inventor_tsv": "data/raw/uspt/inventor.tsv",
+    "patent_tsv": "data/raw/uspt/patent.tsv"
+  },
+  "schema_version": 1,
+  "seed": 13,
+  "splits": {
+    "test_2018_500": {
+      "history": "patent_year < 2018",
+      "purpose": "internal development/tuning",
+      "size": 500,
+      "year": 2018
+    },
+    "test_2019_500_hist_ge5": {
+      "history": "patent_year < 2019",
+      "purpose": "formal temporal test",
+      "size": 500,
+      "year": 2019
+    },
+    "train_5000": {
+      "history": "patent_year < 2018",
+      "size": 5000,
+      "year": 2018
+    }
+  },
+  "task_mapping": {
+    "expert": "inventor_id",
+    "history": "earlier non-withdrawn utility patents",
+    "history_specialty_profile": "CPC section occurrence counts",
+    "task": "utility patent with withdrawn=0",
+    "task_node": "CPC group"
+  },
+  "working_pool": {
+    "2018": 39953,
+    "2019": 30000,
+    "method": "seeded team-size-stratified sample after team/history filtering and before CPC/JSD filtering"
+  }
+}

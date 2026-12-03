@@ -1,0 +1,2 @@
+dataset	method	tasks	exact_f1_percent	embed_soft_f1_percent	citegraph_soft_f1_percent	team_size_mae	functional_coverage_percent	owner_fit_percent	expertise_diversity_percent	responsibility_compactness_percent	load_imbalance_percent
+dblp	Raw embedding (no Stage-1)	500	35.463136	73.621795	43.713523	2.116000	71.571020	54.493250	20.036171	94.615939	55.138258

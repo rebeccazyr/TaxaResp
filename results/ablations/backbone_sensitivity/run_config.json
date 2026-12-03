@@ -1,0 +1,115 @@
+{
+  "metric_protocol": {
+    "task_nodes": "all non-root nodes",
+    "history_node_link_mode": "minimal_tree",
+    "history_node_weight_mode": "max_weighted",
+    "authority": "log1p historical node evidence divided by the maximum log1p evidence over the formal candidate pool at that node",
+    "macro_averaging": "compute each metric per task, then average over 500 tasks",
+    "empty_roster_policy": "all five metrics are zero",
+    "zero_load_members": "retained in RespComp and LoadImb",
+    "load_imbalance": "population load CV divided by sqrt(team_size - 1); defined as zero for a single-member team",
+    "load_cv": "population coefficient of variation over node-weight loads of the deduplicated predicted roster",
+    "rarest_skill_bridge": "within-task character TF-IDF (2-5 grams), task node to required skill, then inherit the method-native skill provider"
+  },
+  "summaries": [
+    {
+      "dataset": "dblp",
+      "method": "GPT-5-mini + TE3S",
+      "tasks": 500,
+      "assignment_source": "outputs/stage2_training/dblp_grounded_gpt5mini_openai1536_hierarchy_student_seed13_test2019_xi070_topm20_maxweighted",
+      "functional_coverage": 0.5830588759891872,
+      "owner_fit": 0.40657487720494134,
+      "expertise_diversity": 0.1862995512074665,
+      "responsibility_compactness": 0.9625481495533245,
+      "load_cv": 1.0054637540740763,
+      "load_imbalance": 0.6253925910667514
+    },
+    {
+      "dataset": "dblp",
+      "method": "GPT-OSS-20B + TE3S",
+      "tasks": 500,
+      "assignment_source": "outputs/stage2_training/hierarchy_aware_boundary_validation_selected_stage1_seed13/dblp/formal_test_fixed_threshold_topm20/gptoss20b_text_embedding3small_epoch7",
+      "functional_coverage": 0.635625862527753,
+      "owner_fit": 0.42504929942961395,
+      "expertise_diversity": 0.2114585747991242,
+      "responsibility_compactness": 0.9368903523967979,
+      "load_cv": 1.1055356402739993,
+      "load_imbalance": 0.5839922264378745
+    },
+    {
+      "dataset": "dblp",
+      "method": "GPT-5-mini + mE5",
+      "tasks": 500,
+      "assignment_source": "outputs/stage2_training/hierarchy_aware_boundary_validation_selected_stage1_seed13/dblp/formal_test_fixed_threshold_topm20/gpt5mini_multilingual_e5_epoch4",
+      "functional_coverage": 0.5534680254687204,
+      "owner_fit": 0.32373424443220833,
+      "expertise_diversity": 0.23546521696438555,
+      "responsibility_compactness": 0.9366363805408083,
+      "load_cv": 1.1147116168789957,
+      "load_imbalance": 0.592658442646813
+    },
+    {
+      "dataset": "dblp",
+      "method": "GPT-OSS-20B + mE5",
+      "tasks": 500,
+      "assignment_source": "outputs/stage2_training/hierarchy_aware_boundary_validation_selected_stage1_seed13/dblp/formal_test_fixed_threshold_topm20/gptoss20b_multilingual_e5_epoch5",
+      "functional_coverage": 0.5646527655248121,
+      "owner_fit": 0.32615143508766514,
+      "expertise_diversity": 0.22946965747815753,
+      "responsibility_compactness": 0.9487804150145736,
+      "load_cv": 1.0826170891792484,
+      "load_imbalance": 0.575218979544482
+    }
+  ],
+  "audits": {
+    "dblp:authority": {
+      "dataset": "dblp",
+      "node_link_mode": "minimal_tree",
+      "node_weight_mode": "max_weighted",
+      "candidate_experts_with_history": 1898,
+      "needed_task_node_ids": 2016,
+      "task_node_ids_with_nonzero_authority": 1989,
+      "task_node_ids_without_authority": [
+        "106489548",
+        "128160136",
+        "13851312",
+        "146847952",
+        "152903727",
+        "168042013",
+        "189135316",
+        "193257486",
+        "195665075",
+        "2058263",
+        "2776817677",
+        "2776834902",
+        "2777861868",
+        "2777959947",
+        "2778378232",
+        "2778834244",
+        "2779767709",
+        "2780438764",
+        "2780544925",
+        "2780715276",
+        "2780903623",
+        "2781274302",
+        "47318914",
+        "67677051",
+        "97044346",
+        "slug::fos::energy_source",
+        "slug::fos::musical_instrument"
+      ]
+    },
+    "dblp:GPT-5-mini + TE3S:assignment": {
+      "source_directory": "outputs/stage2_training/dblp_grounded_gpt5mini_openai1536_hierarchy_student_seed13_test2019_xi070_topm20_maxweighted"
+    },
+    "dblp:GPT-OSS-20B + TE3S:assignment": {
+      "source_directory": "outputs/stage2_training/hierarchy_aware_boundary_validation_selected_stage1_seed13/dblp/formal_test_fixed_threshold_topm20/gptoss20b_text_embedding3small_epoch7"
+    },
+    "dblp:GPT-5-mini + mE5:assignment": {
+      "source_directory": "outputs/stage2_training/hierarchy_aware_boundary_validation_selected_stage1_seed13/dblp/formal_test_fixed_threshold_topm20/gpt5mini_multilingual_e5_epoch4"
+    },
+    "dblp:GPT-OSS-20B + mE5:assignment": {
+      "source_directory": "outputs/stage2_training/hierarchy_aware_boundary_validation_selected_stage1_seed13/dblp/formal_test_fixed_threshold_topm20/gptoss20b_multilingual_e5_epoch5"
+    }
+  }
+}

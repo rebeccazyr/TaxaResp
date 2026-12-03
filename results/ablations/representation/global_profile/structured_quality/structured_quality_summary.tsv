@@ -1,0 +1,2 @@
+dataset	method	tasks	assignment_source	functional_coverage	owner_fit	expertise_diversity	responsibility_compactness	load_cv	load_imbalance
+dblp	global_profile	500	outputs/representation_ablations/global_profile/formal_test_2019_topm20	0.27426194517655156	0.2607094943004078	0.023373929805573092	0.8923760889668967	0.11205570636891932	0.1093714017899009

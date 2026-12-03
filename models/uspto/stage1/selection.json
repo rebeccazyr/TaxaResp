@@ -1,0 +1,28 @@
+{
+  "dataset": "uspto",
+  "selection_split": "validation_2018_500",
+  "selection_metric": "mean_micro_recall",
+  "selection_m_grid": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "tie_break": "earliest_epoch",
+  "best_epoch": 9,
+  "best_checkpoint": "outputs/stage1_training/uspto_grounded_ancestor_owned_gpt5mini_text_embedding3small_v7_global_b128_train3000_seed13/checkpoints/checkpoint_epoch_0009.pt",
+  "best_selection_mean_micro_recall": 0.7634605971610378,
+  "best_selection_mean_macro_recall": 0.7655073189882013,
+  "evaluated_epochs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ]
+}

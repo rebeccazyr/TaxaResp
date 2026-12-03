@@ -1,0 +1,13 @@
+{
+  "tasks_jsonl": "outputs/uspto_role_temporal_splits_with_abstracts/train_5000.jsonl",
+  "role_descriptions_jsonl": "outputs/uspto_role_descriptions_gpt5mini_grounded_ancestor_owned/train_5000/stage1_task_node_role_descriptions.jsonl",
+  "out_jsonl": "outputs/stage1_grounded_ancestor_owned_inputs/uspto/train_3000.jsonl",
+  "source_tasks": 5000,
+  "selected_tasks": 3000,
+  "role_papers": 3000,
+  "role_rows": 42657,
+  "task_order": "source_jsonl_order",
+  "tasks_jsonl_sha256": "c74af1f7f8c1061ad68a48591a4e5a29703d9a5f0f5c8a97e8a32bbf570b5ce5",
+  "role_descriptions_jsonl_sha256": "07cdecd8dcaa30e78ba769058589ba7e0f32be6405d41efc55d19a93acd5eca1",
+  "out_jsonl_sha256": "0b8a2f98af7d036b59e74ff463691a0fa29d2f45e76bb528a8f58a7e285e468b"
+}

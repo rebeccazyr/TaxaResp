@@ -14,7 +14,7 @@ Run configurations, selection records, and epoch metrics are stored beside the c
 
 The formal USPTO Stage-2 checkpoint was absent from the local source workspace. The model used seed 13, best epoch 10, hidden size 256, two tree sweeps, dropout 0.1, AdamW learning rate 0.001, weight decay 0.0001, and whole-tree batch size 128. Formal inference used Stage-1 epoch 9, cut threshold 0.70, per-node Top-20 retrieval, `max_weighted` history aggregation, and Hungarian unique-owner assignment.
 
-The saved output under `results/uspto/main/` contains all 500 task predictions, assignments, configuration, and metrics. Restoring the original `best_model.pt` is required only for fresh inference or full retraining validation.
+Restoring the original `best_model.pt`, or retraining it from the documented configuration, is required for fresh USPTO inference and full retraining validation.
 
 ## Binary storage
 

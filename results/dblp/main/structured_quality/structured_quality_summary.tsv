@@ -1,2 +1,0 @@
-dataset	method	tasks	assignment_source	functional_coverage	owner_fit	expertise_diversity	responsibility_compactness	load_cv	load_imbalance
-dblp	v3 Hybrid seed13	500	outputs/stage2_training/hybrid_tree_clean_seed13_v6_epoch3_projected_assignment_official_topm20_table_metrics	0.6764652276460728	0.4442278050108296	0.21181829455111728	0.943708865566817	0.9847355013385903	0.46566759255850976

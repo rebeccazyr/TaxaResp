@@ -97,7 +97,7 @@ def main() -> int:
             checksum_rows.append((sha256(path), rel))
 
     if not (ROOT / "models/uspto/stage2/best_model.pt").exists():
-        warnings.append("USPTO Stage-2 checkpoint is absent; saved formal predictions are included")
+        warnings.append("USPTO Stage-2 checkpoint is absent; restore or retrain it for fresh inference")
 
     if args.write_checksums:
         checksum_path = ROOT / "CHECKSUMS.sha256"

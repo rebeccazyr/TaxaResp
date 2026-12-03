@@ -18,9 +18,9 @@ python3 -m pytest supplementary/tests
 
 Some data-building tests create temporary files only. End-to-end training tests require the external artifacts described in `docs/DATA.md`.
 
-## Recalculate saved evaluations
+## Run evaluation
 
-The repository includes native predictions, structured assignments, and soft-matching summaries. The primary evaluation entry points are:
+After generating predictions with the official inference pipeline, use these evaluation entry points:
 
 ```bash
 python3 scripts/evaluate_prediction_embed_soft_f1.py --help
@@ -28,7 +28,7 @@ python3 scripts/evaluate_prediction_citegraph_soft_f1.py --help
 python3 scripts/evaluate_structured_quality_assignments.py --help
 ```
 
-Use `results/dblp/main/` or `results/uspto/main/` as the prediction directory and the packaged baseline assignments under `results/baselines/assignments/`.
+Pass the generated prediction directory and any regenerated baseline assignments through the command-line arguments documented by each script.
 
 ## Full pipeline
 

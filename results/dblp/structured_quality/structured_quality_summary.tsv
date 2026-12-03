@@ -1,9 +1,0 @@
-dataset	method	tasks	assignment_source	functional_coverage	owner_fit	expertise_diversity	responsibility_compactness	load_imbalance
-dblp	RarestFirst	500	results/baselines/assignments/RarestFirst-dblp-large_weight-implicit-assignments.jsonl	0.517576828249034	0.42136339655607646	0.12609023980168238	0.710783079521326	0.38516267699504136
-dblp	vBnn + FHA	500	results/baselines/assignments/vBnn-dblp-native_stored100-fha-m3-assignments.jsonl	0.891021031178573	0.5705498599953656	0.21703837941755336	0.05138492744433065	0.5529012160903262
-dblp	TNTRec + FHA	500	results/baselines/assignments/TNTRec-dblp-native-fha-m3-assignments.jsonl	0.42624529676278705	0.41111062932647907	0.021597279769661696	0.9016952437771033	0.1793196675576564
-dblp	PTF + FHA	500	results/baselines/assignments/PTF-dblp-native_candidate_filtered-fha-m3-assignments.jsonl	0.44706569328720436	0.4125187461118985	0.05010576838275096	0.7916908926485174	0.26116881293551125
-dblp	TaxaResp (native)	500	./outputs/stage2_training/dblp_grounded_gpt5mini_openai1536_hierarchy_student_seed13_test2019_xi070_topm20_maxweighted	0.5830588759891872	0.40657487720494134	0.1862995512074665	0.9625481495533245	0.6253925910667514
-uspto	RarestFirst	500	results/baselines/assignments/RarestFirst-uspto-large_weight-implicit-assignments.jsonl	0.34519258470863695	0.3062378932025826	0.09933160307766872	0.8170973020047377	0.22658280491071375
-uspto	vBnn + FHA	500	results/baselines/assignments/vBnn-uspto-native_stored100-fha-m3-assignments.jsonl	0.8134231486903016	0.5087968308353833	0.32788866114388077	0.03901990736625851	0.6453364994248098
-uspto	TNTRec + FHA	500	results/baselines/assignments/TNTRec-uspto-native-fha-m3-assignments.jsonl	0.5233934630727183	0.4876005046153297	0.036323448681053166	0.9124011542845698	0.3503110514486919

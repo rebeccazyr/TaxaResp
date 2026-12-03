@@ -10,11 +10,6 @@ dblp_stage1	model	models/dblp/stage1/checkpoint_epoch_0005.pt	included	Validatio
 dblp_stage2	model	models/dblp/stage2/best_model.pt	included	Seed 13 best epoch 7
 uspto_stage1	model	models/uspto/stage1/checkpoint_epoch_0009.pt	included	Corrected validation-selected epoch 9
 uspto_stage2	model	models/uspto/stage2/best_model.pt	missing	Restore before fresh USPTO inference
-dblp_results	result	results/dblp/main	included	Formal predictions and metrics
-uspto_results	result	results/uspto/main	included	Formal predictions and metrics
-baseline_results	result	results/baselines	included	RarestFirst vBnn TNTRec and PTF
-soft_matching	result	results/soft_matching	included	Embed-Soft and CiteGraph-Soft
-ablations	result	results/ablations	included	Backbone representation and Stage-2 ablations
 aminer_v12	raw_data	data/raw/dblp.v12.json	external	Approximately 12GB; download separately
 patentsview	raw_data	data/raw/uspt	external	Approximately 9.2GB plus abstract and citation snapshots
 role_embeddings	generated_data	outputs/*role*embeddings*	external	Multi-gigabyte cached matrices

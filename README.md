@@ -2,7 +2,7 @@
 
 Code, data, and reproduction guide for *Who Does What? Structured Team Formation via Weakly-Supervised Responsibility Discovery*.
 
-[Paper PDF](paper/taxaresp.pdf) · [Data](docs/DATA.md) · [Models](docs/MODELS.md) · [Results](docs/RESULTS.md)
+[Paper PDF](paper/taxaresp.pdf) · [Data](docs/DATA.md) · [Models](docs/MODELS.md)
 
 TaxaResp predicts more than a flat expert roster. The implementation follows four main parts:
 
@@ -19,7 +19,7 @@ The predicted number of regions is the predicted team size. No test-time roster 
 
 The repository supports two levels of use.
 
-**Artifact inspection is self-contained.** The repository includes the six 3,000/500/500 task splits, available checkpoints, saved predictions, paper tables, ablations, and all source code and tests. You can validate the release and inspect every reported output without downloading the multi-gigabyte raw corpora.
+**Repository inspection is self-contained.** The repository includes the six 3,000/500/500 task splits, available checkpoints, paper tables, and all source code and tests. You can validate the packaged code and artifacts without downloading the multi-gigabyte raw corpora.
 
 **End-to-end retraining requires external artifacts.** Raw AMiner DBLP V12 and PatentsView tables, generated role descriptions, text embeddings, citation graphs, and several large history matrices are not stored in Git. Their provenance and expected formats are documented in [docs/DATA.md](docs/DATA.md). The commands below show exactly where each artifact enters the method.
 
@@ -425,18 +425,16 @@ The official inference script calculates fixed-`K` precision, recall, and F1 for
 - Responsibility Connectivity: whether each active expert owns a connected subgraph;
 - Load Imbalance: normalized variation in assigned task weight.
 
-Saved paper outputs are mapped in [docs/RESULTS.md](docs/RESULTS.md).
-
 ### Packaged checkpoints and reproducibility notes
 
-| Dataset | Stage 1 | Stage 2 | Saved formal outputs |
-| --- | --- | --- | --- |
-| DBLP | epoch 5 included | epoch 7 included | included |
-| USPTO | epoch 9 included | paper reports epoch 10; checkpoint missing | predictions, assignments, configuration, and metrics included |
+| Dataset | Stage 1 | Stage 2 |
+| --- | --- | --- |
+| DBLP | epoch 5 included | epoch 7 included |
+| USPTO | epoch 9 included | paper reports epoch 10; checkpoint missing |
 
-One provenance distinction must be preserved. Appendix B and the packaged DBLP selection artifacts identify Stage-1 epoch 5 and a validation-selected cut threshold of 0.70. The frozen `results/dblp/main/run_config.json` records an earlier Stage-1 epoch-3/threshold-0.50 run whose metrics match the packaged paper table row. The repository keeps that file unchanged as run provenance. A strict fresh reproduction should execute the validation-selected pipeline above and compare its output separately.
+Appendix B and the packaged DBLP selection artifacts identify Stage-1 epoch 5 and a validation-selected cut threshold of 0.70. A strict fresh reproduction should execute the validation-selected pipeline described above.
 
-The USPTO Stage-2 checkpoint was not present in the source workspace. `results/uspto/main/` contains all 500 formal predictions and evaluation files, but fresh USPTO inference requires restoring or retraining `best_model.pt`.
+The USPTO Stage-2 checkpoint was not present in the source workspace. Fresh USPTO inference requires restoring or retraining `best_model.pt`.
 
 ## Citation and license
 

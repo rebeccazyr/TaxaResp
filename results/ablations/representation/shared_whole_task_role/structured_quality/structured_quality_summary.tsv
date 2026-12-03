@@ -1,2 +1,0 @@
-dataset	method	tasks	assignment_source	functional_coverage	owner_fit	expertise_diversity	responsibility_compactness	load_cv	load_imbalance
-dblp	shared_whole_task_role	500	outputs/representation_ablations/shared_whole_task_role/formal_test_2019_topm20	0.6803348342662422	0.3993282442965355	0.20126013874496418	0.9867124323231334	0.9647869117376028	0.404003101818545

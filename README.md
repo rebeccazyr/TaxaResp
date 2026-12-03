@@ -2,7 +2,7 @@
 
 Code, data, and reproduction guide for *Who Does What? Structured Team Formation via Weakly-Supervised Responsibility Discovery*.
 
-[中文说明](README_zh.md) · [Paper PDF](paper/taxaresp.pdf) · [Data](docs/DATA.md) · [Models](docs/MODELS.md) · [Results](docs/RESULTS.md)
+[Paper PDF](paper/taxaresp.pdf) · [Data](docs/DATA.md) · [Models](docs/MODELS.md) · [Results](docs/RESULTS.md)
 
 TaxaResp predicts more than a flat expert roster. The implementation follows four main parts:
 

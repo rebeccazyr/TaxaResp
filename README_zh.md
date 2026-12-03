@@ -421,19 +421,6 @@ Stage-2 checkpoint 固定后，`scripts/tune_stage2_v7_cut_threshold.py` 在独�
 
 论文表格与保存结果的对应位置见 [docs/RESULTS.md](docs/RESULTS.md)。
 
-### 消融实验与 backbone
-
-| 论文变体 | 代码开关或入口 | 保存结果 |
-| --- | --- | --- |
-| Global expert profile | `--expert-profile-mode global` | `results/ablations/representation/global_profile/` |
-| Unaligned role-profile cosine | `--score-space raw_cosine` | `results/ablations/representation/raw_cosine/` |
-| Pairwise-uniform objective | `--objective-mode pairwise_uniform`、`scripts/run_dblp_pairwise_uniform_end_to_end.sh` | `results/ablations/stage2/` |
-| Local teacher | `scripts/run_stage2_responsibility_ablations.sh` | `results/ablations/stage2/.../local_teacher/` |
-| Local edge predictor | `--model-type edge_mlp_clean` | `results/ablations/stage2/.../local_edge/` |
-| Independent owner selection | `--owner-decoder independent` | `results/ablations/stage2/.../independent_owner/` |
-| GPT-5-mini / GPT-OSS-20B | 角色生成的 `--model` | `results/ablations/backbone_sensitivity/` |
-| TE3S / multilingual E5 | 嵌入模型和矩阵路径 | `results/ablations/backbone_sensitivity/` |
-
 ### 当前 checkpoint 与复现注意事项
 
 | 数据集 | Stage-1 | Stage-2 | 正式预测 |

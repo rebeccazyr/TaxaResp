@@ -427,19 +427,6 @@ The official inference script calculates fixed-`K` precision, recall, and F1 for
 
 Saved paper outputs are mapped in [docs/RESULTS.md](docs/RESULTS.md).
 
-### Ablations and backbone variants
-
-| Paper variant | Code switch or runner | Saved output |
-| --- | --- | --- |
-| Global expert profile | `--expert-profile-mode global` | `results/ablations/representation/global_profile/` |
-| Unaligned role-profile cosine | `--score-space raw_cosine` | `results/ablations/representation/raw_cosine/` |
-| Pairwise-uniform objective | `--objective-mode pairwise_uniform` and `scripts/run_dblp_pairwise_uniform_end_to_end.sh` | `results/ablations/stage2/` |
-| Local teacher | `scripts/run_stage2_responsibility_ablations.sh` | `results/ablations/stage2/.../local_teacher/` |
-| Local edge predictor | `--model-type edge_mlp_clean` | `results/ablations/stage2/.../local_edge/` |
-| Independent owner selection | `--owner-decoder independent` | `results/ablations/stage2/.../independent_owner/` |
-| GPT-5-mini vs GPT-OSS-20B | `--model` in role generation | `results/ablations/backbone_sensitivity/` |
-| TE3S vs multilingual E5 | embedding model and aligned matrix paths | `results/ablations/backbone_sensitivity/` |
-
 ### Packaged checkpoints and reproducibility notes
 
 | Dataset | Stage 1 | Stage 2 | Saved formal outputs |

@@ -33,25 +33,6 @@ def read_tsv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle, delimiter="\t"))
 
 
-def native_full_tree_connectivity(evaluator, nodes, owners, raw_rows):
-    """Retain the actually predicted virtual root for connectivity only.
-
-    Root-only regions do not define active content owners. FHA never assigns
-    the virtual root; its exported assignment is evaluated without adding one.
-    """
-    grouped = defaultdict(list)
-    for node_id, owner in owners.items():
-        grouped[owner].append(node_id)
-    for row in raw_rows:
-        region_nodes = row["node_ids"].split(",")
-        if "__root__" in region_nodes and any(n != "__root__" for n in region_nodes):
-            owner = row["assigned_author_id"]
-            assert all(owners[n] == owner for n in region_nodes if n != "__root__")
-            grouped[owner].append("__root__")
-    parents = {str(n["node_id"]): str(n["tree_parent_node_ids"][0]) for n in nodes}
-    return sum(evaluator.closure_size(v, parents) == len(v) for v in grouped.values()) / len(grouped)
-
-
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     derive = load_module("x06_fha_derive", DERIVE_PATH)
@@ -104,9 +85,6 @@ def main() -> None:
     top100_path = HERE.parent / "prediction/assignments/vBnn-dblp-native_stored100-fha-m3-assignments.jsonl"
     inputs.insert(0, evaluator.MethodInput("dblp", "vBnn-Top100", top100_path, "fha"))
     inputs.append(evaluator.MethodInput("dblp", "TaxaResp", TAXARESP_DIR, "taxaresp"))
-    native_raw = defaultdict(list)
-    for row in read_tsv(TAXARESP_DIR / "raw_region_assignments.tsv"):
-        native_raw[row["paper_id"]].append(row)
     eval_paths = evaluator.dataset_paths()["dblp"]
     eval_order, task_nodes = evaluator.load_task_nodes(eval_paths.role_records_jsonl)
     assert set(eval_order) == set(order)
@@ -133,14 +111,14 @@ def main() -> None:
         for pid in eval_order:
             roster, owners = assignments[pid]
             values = evaluator.task_metrics(task_nodes[pid], roster, owners, authority)
-            values["responsibility_connectivity"] = task_responsibility_connectivity(
-                evaluator, task_nodes[pid], owners
-            )
-            values["responsibility_connectivity_non_root"] = values["responsibility_connectivity"]
-            if item.format == "taxaresp":
-                values["responsibility_connectivity"] = native_full_tree_connectivity(
-                    evaluator, task_nodes[pid], owners, native_raw[pid]
+            values["responsibility_connectivity_non_root"] = (
+                task_responsibility_connectivity(
+                    evaluator,
+                    task_nodes[pid],
+                    owners,
+                    include_virtual_root=False,
                 )
+            )
             record = {"method": item.method, "paper_id": pid, "team_size": len(roster), **values}
             task_results.append(record)
             per_task.append(record)
@@ -188,7 +166,7 @@ def main() -> None:
             "fha_top_m": 3,
             "fha_uniqueness_audit": "skipped; assignment objective unchanged",
             "empty_roster_tasks": "included, following existing evaluator conventions",
-            "respconn": "fraction of active content owners with connected assigned nodes; retain the virtual root only where actually assigned in native TaxaResp regions; FHA outputs contain no root assignment",
+            "respconn": "fraction of active content owners whose assigned nodes are connected directly or after adjoining the virtual root, following the manuscript definition",
             "respconn_non_root_audit": "also exported separately; TaxaResp is 89.6445% when its predicted virtual root is removed",
             "top100_soft_scores": "existing manuscript-rounded values",
         },

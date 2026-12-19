@@ -587,6 +587,40 @@ def closure_size(
     return len(closure)
 
 
+def responsibility_connectivity(
+    assigned_by_expert: Mapping[str, Sequence[str]],
+    parent_by_node: Mapping[str, str],
+    *,
+    include_virtual_root: bool = True,
+    virtual_root_id: str = "__root__",
+) -> float:
+    """Return the share of active experts with a connected responsibility.
+
+    The manuscript definition counts an active expert as connected when its
+    assigned nodes induce one component either directly or after adjoining
+    the task tree's virtual root.  Empty assignments do not define active
+    experts and are therefore excluded from the denominator.
+    """
+    active_assignments = [
+        list(dict.fromkeys(map(str, assigned)))
+        for assigned in assigned_by_expert.values()
+        if assigned
+    ]
+    if not active_assignments:
+        return 0.0
+
+    connected = 0
+    for assigned in active_assignments:
+        if closure_size(assigned, parent_by_node) == len(assigned):
+            connected += 1
+            continue
+        if include_virtual_root and virtual_root_id not in assigned:
+            root_augmented = [*assigned, virtual_root_id]
+            if closure_size(root_augmented, parent_by_node) == len(root_augmented):
+                connected += 1
+    return connected / len(active_assignments)
+
+
 def mean_pairwise_js(profiles: np.ndarray) -> float:
     team_size = int(profiles.shape[0])
     if team_size < 2:
@@ -625,6 +659,7 @@ def task_metrics(
             "functional_coverage": 0.0,
             "owner_fit": 0.0,
             "expertise_diversity": 0.0,
+            "responsibility_connectivity": 0.0,
             "responsibility_compactness": 0.0,
             "load_cv": 0.0,
             "load_imbalance": 0.0,
@@ -680,6 +715,10 @@ def task_metrics(
         else:
             compactness_values.append(0.0)
         loads.append(sum(node_weight[node_id] for node_id in assigned))
+    resp_connectivity = responsibility_connectivity(
+        assigned_by_expert,
+        parent_by_node,
+    )
     responsibility_compactness = float(np.mean(compactness_values))
     if team_size == 1:
         load_cv = 0.0
@@ -695,6 +734,7 @@ def task_metrics(
         "functional_coverage": functional_coverage,
         "owner_fit": owner_fit,
         "expertise_diversity": expertise_diversity,
+        "responsibility_connectivity": resp_connectivity,
         "responsibility_compactness": responsibility_compactness,
         "load_cv": load_cv,
         "load_imbalance": load_imbalance,
@@ -811,6 +851,7 @@ def main() -> None:
                 f"FuncCov={summary['functional_coverage']:.6f} "
                 f"OwnerFit={summary['owner_fit']:.6f} "
                 f"ExpertiseDiv={summary['expertise_diversity']:.6f} "
+                f"RespConn={summary['responsibility_connectivity']:.6f} "
                 f"RespComp={summary['responsibility_compactness']:.6f} "
                 f"LoadCV={summary['load_cv']:.6f} "
                 f"LoadImb={summary['load_imbalance']:.6f}"
@@ -827,8 +868,16 @@ def main() -> None:
                 "evidence over the formal candidate pool at that node"
             ),
             "macro_averaging": "compute each metric per task, then average over 500 tasks",
-            "empty_roster_policy": "all five metrics are zero",
-            "zero_load_members": "retained in RespComp and LoadImb",
+            "empty_roster_policy": "all metrics are zero",
+            "responsibility_connectivity": (
+                "fraction of active experts whose assigned nodes are connected "
+                "directly or after adjoining the virtual root"
+            ),
+            "responsibility_compactness": (
+                "legacy diagnostic: assigned-node count divided by connecting-"
+                "closure size, averaged over the full roster"
+            ),
+            "zero_load_members": "retained in RespComp and LoadImb; excluded from RespConn",
             "load_imbalance": (
                 "population load CV divided by sqrt(team_size - 1); "
                 "defined as zero for a single-member team"

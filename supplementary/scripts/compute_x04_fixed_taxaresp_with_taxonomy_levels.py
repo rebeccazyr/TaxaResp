@@ -202,7 +202,7 @@ def main() -> None:
                         "roster_utilization": distinct_owners / k,
                         "assignment_score": float(sum(score for _, _, score in selected)),
                         "owner_fit": float(structured["owner_fit"]),
-                        "resp_conn": float(structured["responsibility_compactness"]),
+                        "resp_conn": float(structured["responsibility_connectivity"]),
                         "all_node_imbalance": float(structured["load_imbalance"]),
                         "direct_node_imbalance": gt_struct.direct_rmi(
                             nodes=metric_nodes[paper_id],

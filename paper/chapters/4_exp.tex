@@ -94,7 +94,7 @@ them to the corresponding task-tree nodes.
 \emph{Metrics.}
 We evaluate structured teams along two dimensions: functional adequacy,
 measured by Functional Coverage and Owner Fitness; and organizational
-quality, measured by Expertise Diversity, Responsibility Compactness, and
+quality, measured by Expertise Diversity, Responsibility Connectivity, and
 Load Imbalance. The former asks whether the roster covers task requirements
 and assigns them to qualified owners; the latter asks whether members
 contribute differentiated expertise and responsibilities are coherent and
@@ -178,14 +178,19 @@ $\overline L_P=\widehat K_P^{-1}
 \operatorname{RespConn}(P)
 &=\frac{1}{|\widehat{\mathcal{E}}_P^+|}
 \sum_{e\in\widehat{\mathcal{E}}_P^+}
-\mathbf{1}\!\left[\kappa_P(\widehat{\mathcal{U}}_{P,e})=1\right],\\
+\mathbf{1}\!\left[
+\kappa_P(\widehat{\mathcal{U}}_{P,e})=1
+\;\lor\;
+\kappa_P(\widehat{\mathcal{U}}_{P,e}\cup\{\rho_P\})=1
+\right],\\
 \operatorname{LoadImb}(P)
 &=\frac{\sqrt{\widehat K_P^{-1}
 \sum_{e\in\widehat{\mathcal{E}}_P}(L_{P,e}-\overline L_P)^2}}
 {\sqrt{\widehat K_P-1}\,\overline L_P}.
 \end{aligned}
 \]
-RespConn is one when every active expert's assignment is connected;
+RespConn is one when every active expert's assignment is connected either
+directly or after adjoining the virtual root;
 LoadImb ranges from zero under equal loads to one under complete
 concentration. ExpertiseDiv and LoadImb are defined as zero when
 $\widehat K_P=1$.

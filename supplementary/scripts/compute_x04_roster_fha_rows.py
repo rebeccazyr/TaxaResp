@@ -72,25 +72,25 @@ def task_responsibility_connectivity(
     evaluator: Any,
     nodes: Sequence[Mapping[str, Any]],
     node_to_owner: Mapping[str, str],
+    *,
+    include_virtual_root: bool = True,
 ) -> float:
-    """Return the paper-definition share of active owners with one component."""
+    """Return the manuscript RespConn, optionally without its root clause."""
     assigned_by_owner: dict[str, list[str]] = defaultdict(list)
     for node in nodes:
         node_id = str(node["node_id"])
         owner = node_to_owner.get(node_id)
         if owner is not None:
             assigned_by_owner[str(owner)].append(node_id)
-    if not assigned_by_owner:
-        return 0.0
     parent_by_node = {
         str(node["node_id"]): str(node["tree_parent_node_ids"][0])
         for node in nodes
     }
-    connected = sum(
-        evaluator.closure_size(assigned, parent_by_node) == len(assigned)
-        for assigned in assigned_by_owner.values()
+    return evaluator.responsibility_connectivity(
+        assigned_by_owner,
+        parent_by_node,
+        include_virtual_root=include_virtual_root,
     )
-    return connected / len(assigned_by_owner)
 
 
 def main() -> None:
@@ -253,7 +253,8 @@ def main() -> None:
             "metrics": (
                 "Exact F1 and Size MAE from fixed rosters; FuncCov, OwnerFit, "
                 "legacy compactness from the Table-3 evaluator; RespConn from "
-                "the manuscript's active-owner one-component definition; "
+                "the manuscript's root-augmented active-owner connectivity "
+                "definition; "
                 "Direct RMI from X03"
             ),
         },

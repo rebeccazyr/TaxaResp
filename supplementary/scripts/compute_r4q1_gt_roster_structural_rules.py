@@ -326,7 +326,7 @@ def main() -> None:
                         "functional_coverage": float(structured["functional_coverage"]),
                         "owner_fit": float(structured["owner_fit"]),
                         "expertise_diversity": float(structured["expertise_diversity"]),
-                        "responsibility_connectivity": float(structured["responsibility_compactness"]),
+                        "responsibility_connectivity": float(structured["responsibility_connectivity"]),
                         "all_node_load_imbalance": float(structured["load_imbalance"]),
                         "direct_rmi": direct_rmi(
                             nodes=metric_nodes[paper_id],

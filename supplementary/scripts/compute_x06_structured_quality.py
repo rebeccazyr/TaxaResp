@@ -100,6 +100,10 @@ def main() -> None:
             assignments, audit = evaluator.load_fha_assignments(item.assignment_path, task_nodes)
         else:
             assignments, audit = evaluator.load_taxaresp_assignments(item.assignment_path, task_nodes)
+        virtual_root_owner_by_paper = audit.get(
+            "virtual_root_owner_by_paper",
+            {},
+        )
         assert set(assignments) == set(order)
         rosters = {pid: roster for pid, (roster, _) in assignments.items()}
         if item.method in predicted_sources:
@@ -110,13 +114,18 @@ def main() -> None:
         task_results = []
         for pid in eval_order:
             roster, owners = assignments[pid]
-            values = evaluator.task_metrics(task_nodes[pid], roster, owners, authority)
+            values = evaluator.task_metrics(
+                task_nodes[pid],
+                roster,
+                owners,
+                authority,
+                virtual_root_owner=virtual_root_owner_by_paper.get(pid),
+            )
             values["responsibility_connectivity_non_root"] = (
                 task_responsibility_connectivity(
                     evaluator,
                     task_nodes[pid],
                     owners,
-                    include_virtual_root=False,
                 )
             )
             record = {"method": item.method, "paper_id": pid, "team_size": len(roster), **values}
@@ -166,7 +175,7 @@ def main() -> None:
             "fha_top_m": 3,
             "fha_uniqueness_audit": "skipped; assignment objective unchanged",
             "empty_roster_tasks": "included, following existing evaluator conventions",
-            "respconn": "fraction of active content owners whose assigned nodes are connected directly or after adjoining the virtual root, following the manuscript definition",
+            "respconn": "fraction of active content owners whose full predicted responsibility is connected; retain the virtual root only for its actual predicted owner",
             "respconn_non_root_audit": "also exported separately; TaxaResp is 89.6445% when its predicted virtual root is removed",
             "top100_soft_scores": "existing manuscript-rounded values",
         },

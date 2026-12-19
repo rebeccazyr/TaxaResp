@@ -73,9 +73,9 @@ def task_responsibility_connectivity(
     nodes: Sequence[Mapping[str, Any]],
     node_to_owner: Mapping[str, str],
     *,
-    include_virtual_root: bool = True,
+    virtual_root_owner: str | None = None,
 ) -> float:
-    """Return the manuscript RespConn, optionally without its root clause."""
+    """Return RespConn with the virtual root retained for its actual owner."""
     assigned_by_owner: dict[str, list[str]] = defaultdict(list)
     for node in nodes:
         node_id = str(node["node_id"])
@@ -89,7 +89,7 @@ def task_responsibility_connectivity(
     return evaluator.responsibility_connectivity(
         assigned_by_owner,
         parent_by_node,
-        include_virtual_root=include_virtual_root,
+        virtual_root_owner=virtual_root_owner,
     )
 
 
@@ -217,18 +217,23 @@ def main() -> None:
     ]
     for method_name, assignment_format, assignment_path in reference_inputs:
         if assignment_format == "fha":
-            reference_assignments, _ = evaluator.load_fha_assignments(
+            reference_assignments, reference_audit = evaluator.load_fha_assignments(
                 assignment_path, task_nodes
             )
         else:
-            reference_assignments, _ = evaluator.load_taxaresp_assignments(
+            reference_assignments, reference_audit = evaluator.load_taxaresp_assignments(
                 assignment_path, task_nodes
             )
+        virtual_root_owner_by_paper = reference_audit.get(
+            "virtual_root_owner_by_paper",
+            {},
+        )
         value = sum(
             task_responsibility_connectivity(
                 evaluator,
                 task_nodes[paper_id],
                 reference_assignments.get(paper_id, ([], {}))[1],
+                virtual_root_owner=virtual_root_owner_by_paper.get(paper_id),
             )
             for paper_id in eval_order
         ) / len(eval_order)
@@ -253,8 +258,8 @@ def main() -> None:
             "metrics": (
                 "Exact F1 and Size MAE from fixed rosters; FuncCov, OwnerFit, "
                 "legacy compactness from the Table-3 evaluator; RespConn from "
-                "the manuscript's root-augmented active-owner connectivity "
-                "definition; "
+                "the manuscript's active-owner connectivity definition, with "
+                "the virtual root retained only for its actual owner; "
                 "Direct RMI from X03"
             ),
         },

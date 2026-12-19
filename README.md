@@ -422,8 +422,9 @@ The official inference script calculates fixed-`K` precision, recall, and F1 for
 - Functional Coverage: whether the roster contains expertise for the task nodes;
 - Owner Fitness: whether the assigned owner is suitable for each node;
 - Expertise Diversity: Jensen-Shannon separation of member expertise profiles;
-- Responsibility Connectivity: the fraction of active experts whose assigned
-  nodes are connected directly or after adjoining the task's virtual root;
+- Responsibility Connectivity: the fraction of active experts whose full
+  predicted responsibilities are connected, retaining the virtual root only
+  for the expert actually assigned the root-containing region;
 - Load Imbalance: normalized variation in assigned task weight.
 
 ### Packaged checkpoints and reproducibility notes

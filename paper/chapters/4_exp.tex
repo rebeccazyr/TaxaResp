@@ -108,7 +108,11 @@ $\widehat K_P=|\widehat{\mathcal{E}}_P|$; for \textsc{TaxaResp},
 $\widehat{\mathcal{E}}_P$ is the image of the previously defined
 $\widehat\pi_P$. The native assignment or adapter induces an owner map
 $a_P:\mathcal{V}_P^\circ\to\widehat{\mathcal{E}}_P$ and assigned node
-sets $\widehat{\mathcal{U}}_{P,e}=\{u:a_P(u)=e\}$.
+sets $\widehat{\mathcal{U}}_{P,e}=\{u:a_P(u)=e\}$. For RespConn only, let
+$\widetilde{\mathcal{U}}_{P,e}$ denote the full assigned region, retaining
+the virtual root $\rho_P$ when it belongs to the region returned for $e$;
+otherwise $\widetilde{\mathcal{U}}_{P,e}=\widehat{\mathcal{U}}_{P,e}$.
+The virtual root has zero weight and is excluded from all other metrics.
 
 \noindent\emph{Independent node-level expertise evaluator.}
 Because neither benchmark provides task-node owners, functional metrics
@@ -178,19 +182,15 @@ $\overline L_P=\widehat K_P^{-1}
 \operatorname{RespConn}(P)
 &=\frac{1}{|\widehat{\mathcal{E}}_P^+|}
 \sum_{e\in\widehat{\mathcal{E}}_P^+}
-\mathbf{1}\!\left[
-\kappa_P(\widehat{\mathcal{U}}_{P,e})=1
-\;\lor\;
-\kappa_P(\widehat{\mathcal{U}}_{P,e}\cup\{\rho_P\})=1
-\right],\\
+\mathbf{1}\!\left[\kappa_P(\widetilde{\mathcal{U}}_{P,e})=1\right],\\
 \operatorname{LoadImb}(P)
 &=\frac{\sqrt{\widehat K_P^{-1}
 \sum_{e\in\widehat{\mathcal{E}}_P}(L_{P,e}-\overline L_P)^2}}
 {\sqrt{\widehat K_P-1}\,\overline L_P}.
 \end{aligned}
 \]
-RespConn is one when every active expert's assignment is connected either
-directly or after adjoining the virtual root;
+RespConn is one when every active expert's full predicted assignment is
+connected;
 LoadImb ranges from zero under equal loads to one under complete
 concentration. ExpertiseDiv and LoadImb are defined as zero when
 $\widehat K_P=1$.

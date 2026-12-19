@@ -524,6 +524,7 @@ def load_taxaresp_assignments(
         for row in read_jsonl(directory / "native_size_predictions.jsonl")
     }
     node_to_owner: dict[str, dict[str, str]] = defaultdict(dict)
+    virtual_root_owner: dict[str, str] = {}
     with (directory / "region_assignments.tsv").open(
         "r", encoding="utf-8", newline=""
     ) as handle:
@@ -531,8 +532,35 @@ def load_taxaresp_assignments(
             paper_id = str(row["paper_id"])
             owner = str(row["assigned_author_id"])
             for node_id in str(row["node_ids"]).split(","):
-                if node_id and node_id != "__root__":
+                if node_id == "__root__":
+                    previous = virtual_root_owner.setdefault(paper_id, owner)
+                    if previous != owner:
+                        raise ValueError(
+                            f"Multiple TaxaResp root owners for {paper_id}"
+                        )
+                elif node_id:
                     node_to_owner[paper_id][node_id] = owner
+    raw_regions = directory / "raw_region_assignments.tsv"
+    if raw_regions.exists():
+        with raw_regions.open("r", encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle, delimiter="\t"):
+                region_nodes = {
+                    node_id
+                    for node_id in str(row["node_ids"]).split(",")
+                    if node_id
+                }
+                if "__root__" not in region_nodes:
+                    continue
+                paper_id = str(row["paper_id"])
+                owner = str(row["assigned_author_id"])
+                previous = virtual_root_owner.setdefault(paper_id, owner)
+                if previous != owner:
+                    raise ValueError(f"Multiple TaxaResp root owners for {paper_id}")
+                for node_id in region_nodes - {"__root__"}:
+                    if node_to_owner[paper_id].get(node_id) != owner:
+                        raise ValueError(
+                            f"TaxaResp root-region owner mismatch for {paper_id}:{node_id}"
+                        )
     output = {}
     for paper_id, roster in predictions.items():
         expected = {str(node["node_id"]) for node in task_nodes[paper_id]}
@@ -541,7 +569,15 @@ def load_taxaresp_assignments(
         if not set(node_to_owner[paper_id].values()) <= set(roster):
             raise ValueError(f"TaxaResp node owner outside roster for {paper_id}")
         output[paper_id] = (roster, dict(node_to_owner[paper_id]))
-    return output, {"source_directory": str(directory)}
+    return output, {
+        "source_directory": str(directory),
+        "virtual_root_source": str(
+            raw_regions
+            if raw_regions.exists()
+            else directory / "region_assignments.tsv"
+        ),
+        "virtual_root_owner_by_paper": virtual_root_owner,
+    }
 
 
 def path_to_root(
@@ -591,33 +627,32 @@ def responsibility_connectivity(
     assigned_by_expert: Mapping[str, Sequence[str]],
     parent_by_node: Mapping[str, str],
     *,
-    include_virtual_root: bool = True,
+    virtual_root_owner: str | None = None,
     virtual_root_id: str = "__root__",
 ) -> float:
     """Return the share of active experts with a connected responsibility.
 
-    The manuscript definition counts an active expert as connected when its
-    assigned nodes induce one component either directly or after adjoining
-    the task tree's virtual root.  Empty assignments do not define active
-    experts and are therefore excluded from the denominator.
+    The virtual root participates only in the responsibility of the expert
+    that actually owns the predicted root-containing region.  Empty
+    assignments do not define active experts and are excluded from the
+    denominator.
     """
     active_assignments = [
-        list(dict.fromkeys(map(str, assigned)))
-        for assigned in assigned_by_expert.values()
+        (str(expert_id), list(dict.fromkeys(map(str, assigned))))
+        for expert_id, assigned in assigned_by_expert.items()
         if assigned
     ]
     if not active_assignments:
         return 0.0
 
     connected = 0
-    for assigned in active_assignments:
-        if closure_size(assigned, parent_by_node) == len(assigned):
-            connected += 1
-            continue
-        if include_virtual_root and virtual_root_id not in assigned:
+    for expert_id, assigned in active_assignments:
+        evaluated = assigned
+        if expert_id == virtual_root_owner and virtual_root_id not in assigned:
             root_augmented = [*assigned, virtual_root_id]
-            if closure_size(root_augmented, parent_by_node) == len(root_augmented):
-                connected += 1
+            evaluated = root_augmented
+        if closure_size(evaluated, parent_by_node) == len(evaluated):
+            connected += 1
     return connected / len(active_assignments)
 
 
@@ -645,6 +680,7 @@ def task_metrics(
     roster: Sequence[str],
     node_to_owner: Mapping[str, str],
     authority: Mapping[str, Mapping[str, float]],
+    virtual_root_owner: str | None = None,
 ) -> dict[str, float]:
     node_ids = [str(node["node_id"]) for node in nodes]
     weights = np.asarray(
@@ -715,9 +751,12 @@ def task_metrics(
         else:
             compactness_values.append(0.0)
         loads.append(sum(node_weight[node_id] for node_id in assigned))
+    if virtual_root_owner is None:
+        virtual_root_owner = node_to_owner.get("__root__")
     resp_connectivity = responsibility_connectivity(
         assigned_by_expert,
         parent_by_node,
+        virtual_root_owner=virtual_root_owner,
     )
     responsibility_compactness = float(np.mean(compactness_values))
     if team_size == 1:
@@ -761,6 +800,10 @@ def evaluate_method(
         )
     else:
         raise ValueError(f"Unknown assignment format: {method.format}")
+    virtual_root_owner_by_paper = assignment_audit.get(
+        "virtual_root_owner_by_paper",
+        {},
+    )
     totals: Counter[str] = Counter()
     per_task = []
     for paper_id in order:
@@ -770,6 +813,7 @@ def evaluate_method(
             roster,
             node_to_owner,
             authority,
+            virtual_root_owner=virtual_root_owner_by_paper.get(paper_id),
         )
         for key, value in metrics.items():
             totals[key] += value
@@ -870,8 +914,9 @@ def main() -> None:
             "macro_averaging": "compute each metric per task, then average over 500 tasks",
             "empty_roster_policy": "all metrics are zero",
             "responsibility_connectivity": (
-                "fraction of active experts whose assigned nodes are connected "
-                "directly or after adjoining the virtual root"
+                "fraction of active experts whose full predicted responsibility "
+                "is connected; the virtual root is retained only for its actual "
+                "predicted owner"
             ),
             "responsibility_compactness": (
                 "legacy diagnostic: assigned-node count divided by connecting-"
